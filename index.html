@@ -19,6 +19,7 @@ body{margin:0;background:var(--bg2);color:var(--ink);font:16px/1.6 "Inter Tight"
 #stage canvas:active{cursor:grabbing}
 header,#focus{position:absolute;z-index:3;left:clamp(20px,4.5vw,64px);top:clamp(100px,17vh,170px);max-width:430px;transition:opacity .5s,visibility .5s}
 header{pointer-events:none}
+header::before{content:"";position:absolute;z-index:-1;inset:-56px -90px -56px -80px;border-radius:48px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:radial-gradient(closest-side,rgba(255,255,255,.86),rgba(255,255,255,.62) 62%,rgba(255,255,255,0));-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent);mask-image:radial-gradient(closest-side,#000 58%,transparent)}
 body.focused header{opacity:0;visibility:hidden}
 .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:13px;color:var(--mute);backdrop-filter:blur(8px)}
 .tag i{width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
@@ -63,7 +64,7 @@ body.focused #focus{opacity:1;visibility:visible}
 #ctl button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #ctl svg{width:16px;height:16px;flex:none}
 .hint{position:fixed;right:clamp(20px,4.5vw,64px);bottom:clamp(30px,6vh,68px);font-size:13px;color:var(--mute);display:flex;align-items:center;gap:8px}
-#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px;transition:opacity .8s;pointer-events:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:14px;transition:opacity .8s;pointer-events:none}
 @media(max-width:979px){
  header,#focus{top:84px;right:20px;max-width:none}
  #focus{padding:16px 18px}
@@ -114,13 +115,13 @@ header p{font-size:14px;color:#4a4f54;max-width:40ch;margin:0 0 30px}
 #site.dk .pillb{background:#fff;color:#111}#site.dk .pillb:hover{background:var(--acc);color:#fff}
 #ctl{display:none!important}
 #ctl{bottom:16px!important}
-.why{position:relative;height:260vh;background:#111}
-.why .st{position:sticky;top:0;height:100svh;overflow:hidden}
-.why img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.why .shade{position:absolute;inset:0;background:radial-gradient(46% 34% at 50% 50%,rgba(8,12,16,.55),rgba(8,12,16,.14) 100%),linear-gradient(rgba(8,12,16,.25),transparent 30%,transparent 70%,rgba(8,12,16,.35))}
+.why{position:relative}.wsc{position:relative;height:260vh;background:#111}
+.wsc .st{position:sticky;top:0;height:100svh;overflow:hidden}
+.wsc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.wsc .shade{position:absolute;inset:0;background:radial-gradient(46% 34% at 50% 50%,rgba(8,12,16,.55),rgba(8,12,16,.14) 100%),linear-gradient(rgba(8,12,16,.25),transparent 30%,transparent 70%,rgba(8,12,16,.35))}
 #whyFx{position:absolute;inset:0;width:100%;height:100%}
-.why h2 span{display:block;opacity:0;transform:translateY(18px)}
-.why h2{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;font:500 clamp(28px,3.4vw,50px)/1.35 "Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0;padding:0 16px;text-shadow:0 2px 40px rgba(0,0,0,.45)}
+.wsc h2 span{display:block;opacity:0;transform:translateY(18px)}
+.wsc h2{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;font:500 clamp(28px,3.4vw,50px)/1.35 "Noto Sans KR",sans-serif;letter-spacing:-.02em;margin:0;padding:0 16px;text-shadow:0 2px 40px rgba(0,0,0,.45)}
 .vis{background:#fff;text-align:center;padding:9vh max(2.5vw,16px) 10vh}
 .va{display:grid;justify-items:center;gap:12px;min-height:44vh;align-content:center}
 .orb{width:92px;height:92px}
@@ -221,37 +222,40 @@ header p{font-size:14px;color:#4a4f54;max-width:40ch;margin:0 0 30px}
 .fy>canvas{position:absolute;inset:0;width:100%;height:100%}
 .fy>*:not(canvas){position:relative}
 .fyw{height:clamp(110px,19vw,320px);margin-top:clamp(44px,9vh,110px)}
-.fzn{display:flex;justify-content:space-between;align-items:center;gap:28px 48px;flex-wrap:wrap;padding-bottom:clamp(30px,5vh,48px);border-bottom:1px solid rgba(255,255,255,.14)}
-.fzn h2{margin:0 0 8px;font:600 clamp(22px,2vw,28px)/1.3 "Noto Sans KR",sans-serif;letter-spacing:-.025em}
-.fzn p{margin:0;font-size:15px;color:rgba(255,255,255,.62)}
-.fzf{flex:0 1 380px;min-width:min(100%,280px)}
-.fzi{display:flex;align-items:center;gap:12px}
-.fzi input{flex:1;min-width:0;height:46px;padding:0 4px;border:0;border-bottom:1px solid rgba(255,255,255,.34);border-radius:0;background:none;color:#fff;font:400 15px "Noto Sans KR",sans-serif;outline:0}
-.fzi input::placeholder{color:rgba(255,255,255,.42)}.fzi input:focus{border-bottom-color:#ff6a1f}
-.fzi button{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;cursor:pointer}
-.fzi button:hover{background:#e04800}.fzi button svg{width:20px;height:20px}
-.fzi button:focus-visible,.fzf a:focus-visible,.fzm a:focus-visible,.fzs a:focus-visible,.fzb a:focus-visible{outline:2px solid #ff8a4c;outline-offset:3px}
-.fzf label{display:flex;align-items:center;gap:9px;margin-top:12px;font-size:13px;color:rgba(255,255,255,.62);cursor:pointer}
+.fzt{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(36px,6vw,110px);align-items:start}
+.fzk{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:600 12px/1 "Inter Tight",sans-serif;letter-spacing:.16em;color:#ff8a4c}
+.fzk i{width:8px;height:8px;border-radius:50%;background:#fe5000;box-shadow:0 0 0 5px rgba(254,80,0,.2)}
+.fzn h2{margin:0 0 clamp(24px,3.6vh,36px);font:600 clamp(28px,3.3vw,50px)/1.25 "Noto Sans KR",sans-serif;letter-spacing:-.035em;word-break:keep-all}
+.fzf{max-width:640px}
+.fzi{display:flex;align-items:center;gap:6px;height:68px;padding:0 8px 0 22px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 18px 50px -18px rgba(254,80,0,.55);transition:box-shadow .25s}
+.fzi:focus-within{box-shadow:0 0 0 3px #fe5000,0 18px 50px -14px rgba(254,80,0,.7)}
+.fzmail{flex:none;width:22px;height:22px;color:#8b9299}
+.fzi input{flex:1;min-width:0;height:100%;padding:0 10px;border:0;background:none;color:#111;font:500 17px "Inter Tight","Noto Sans KR",sans-serif;outline:0}
+.fzi input::placeholder{color:#a0a6ac}
+.fzi button{flex:none;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border:0;border-radius:999px;background:var(--acc);color:#fff;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.fzi button:hover{background:#e04800}.fzi button:hover svg{transform:translateX(3px)}.fzi button svg{width:18px;height:18px;transition:transform .2s}
+.fzi button:focus-visible,.fzf a:focus-visible,.fzm a:focus-visible,.fzs a:focus-visible,.fzm address a:focus-visible{outline:2px solid #ff8a4c;outline-offset:3px}
+.fzf label{display:flex;align-items:center;gap:9px;margin:14px 0 0 22px;font-size:13px;color:rgba(255,255,255,.66);cursor:pointer}
 .fzf label input{width:15px;height:15px;margin:0;accent-color:var(--acc)}
 .fzf label a{color:#fff;font-weight:600;text-underline-offset:3px}
-.fzm{display:flex;justify-content:space-between;align-items:center;gap:20px 40px;flex-wrap:wrap;padding-top:clamp(28px,5vh,44px)}
-.fzm img{height:20px;width:auto;display:block}
-.fzm nav{display:flex;gap:12px clamp(22px,3.6vw,52px);flex-wrap:wrap}
-.fzm nav a{color:#fff;text-decoration:none;font:600 15px "Noto Sans KR",sans-serif;letter-spacing:-.01em}.fzm nav a:hover{color:#ff8a4c}
-.fy .fyw{height:clamp(84px,9.4vw,170px);margin-top:clamp(36px,7vh,84px)}
-.fzb{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 32px;flex-wrap:wrap;margin-top:26px}
-.fzb address{font:400 14px/1.75 "Noto Sans KR","Inter Tight",sans-serif;font-style:normal;color:rgba(255,255,255,.7)}
-.fzb address a{color:inherit;text-decoration:none}.fzb address a:hover{color:#fff}
-.fzr{display:grid;justify-items:end;gap:14px}
+.fzn .fzg{margin:8px 0 0 22px;min-height:1.4em;font-size:13px;color:#ff8a4c}
+.fzp{list-style:none;display:flex;flex-wrap:wrap;gap:8px 22px;margin:10px 0 0;padding:0;font-size:13px;color:rgba(255,255,255,.6)}
+.fzp li{display:flex;align-items:center;gap:7px}.fzp li::before{content:"";width:14px;height:14px;border-radius:50%;background:rgba(254,80,0,.22) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7.2l2 2 4-4.4' fill='none' stroke='%23ff8a4c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain}
+.fzm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;padding-top:6px}
+.fzm b{display:block;margin-bottom:16px;font:600 12px/1 "Inter Tight","Noto Sans KR",sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.45)}
+.fzm nav{display:grid;gap:12px;justify-items:start}
+.fzm nav a,.fzm nav button{appearance:none;border:0;background:none;padding:0;cursor:pointer;color:#fff;text-decoration:none;font:600 15px "Noto Sans KR",sans-serif;letter-spacing:-.01em}.fzm nav a:hover,.fzm nav button:hover{color:#ff8a4c}
+.fzm nav button:focus-visible{outline:2px solid #ff8a4c;outline-offset:3px}
+.fzm address{font:400 14px/1.8 "Noto Sans KR","Inter Tight",sans-serif;font-style:normal;color:rgba(255,255,255,.72)}
+.fzm address a{color:inherit;text-decoration:none}.fzm address a:hover{color:#fff}
+.fy .fyw{height:clamp(84px,15.5vw,300px);margin-top:clamp(40px,8vh,96px)}
+.fzb{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14)}
+.fzb small{font:500 12px "Inter Tight",sans-serif;letter-spacing:.03em;color:rgba(255,255,255,.5)}
 .fzs{display:flex;gap:8px}
 .fzs a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}.fzs a:hover{background:rgba(255,255,255,.22)}
 .fzs svg{width:18px;height:18px}
-.fzr small{font:500 12px "Inter Tight",sans-serif;letter-spacing:.03em;color:rgba(255,255,255,.5)}
-@media (max-width:760px){.fy .fyw{height:30vw}}
-@media (max-width:760px){.fzr{justify-items:start}}
-.fzn .fzg{margin:10px 0 0;min-height:1.4em;font-size:13px;color:#ff8a4c}
-.fzm nav button{appearance:none;border:0;background:none;padding:0;cursor:pointer;color:#fff;font:600 15px "Noto Sans KR",sans-serif;letter-spacing:-.01em}.fzm nav button:hover{color:#ff8a4c}
-.fzm nav button:focus-visible{outline:2px solid #ff8a4c;outline-offset:3px}
+@media (max-width:860px){.fzt{grid-template-columns:minmax(0,1fr)}.fzi{height:60px;padding-left:16px}.fzi button{height:46px;padding:0 16px}.fzi button svg{display:none}.fzi input{font-size:16px}.fzf label,.fzn .fzg{margin-left:6px}}
+
 #modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:grid;place-items:center;padding:16px}
 #modal[hidden]{display:none}
 .mbox{position:relative;width:min(460px,100%);background:#fff;color:#111;border-radius:20px;padding:30px}
@@ -325,8 +329,82 @@ header p{font-size:14px;color:#4a4f54;max-width:40ch;margin:0 0 30px}
 @media(max-width:979px){.ag{grid-template-columns:minmax(0,1fr)}.as{position:static;order:-1}.ax p,.chips{padding-left:0}.al button{padding:26px 2px}}
 @media(prefers-reduced-motion:reduce){.ax,.al i,.ui{transition:none!important}}
 .pscale{position:relative;width:845px;height:475px;transform-origin:0 0}
-.ui{position:absolute;left:0;top:0;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s;width:845px;height:475px;display:grid;grid-template-columns:148px minmax(0,1fr);background:#fff;overflow:hidden;text-align:left;font:11px/1.45 "Inter Tight","Noto Sans KR",sans-serif;color:#1f2328}
-.ui.on{opacity:1;visibility:visible;transition:opacity .5s}
+.ui{position:absolute;left:0;top:0;opacity:0;visibility:hidden;transform:translateY(calc(var(--dir,1)*38px)) scale(.96);filter:blur(5px);transition:opacity .4s,transform .6s cubic-bezier(.3,0,.2,1),filter .4s,visibility 0s .6s;width:845px;height:475px;display:grid;grid-template-columns:148px minmax(0,1fr);background:#fff;overflow:hidden;text-align:left;font:11px/1.45 "Inter Tight","Noto Sans KR",sans-serif;color:#1f2328}
+.ui.was{transform:translateY(calc(var(--dir,1)*-38px)) scale(.96)}
+.ui.on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .5s .1s,transform .75s cubic-bezier(.2,.75,.2,1) .1s,filter .5s .1s}
+.ui.on .cd{animation:cdIn .7s cubic-bezier(.2,.75,.2,1) .18s both}
+.ui.on .ct>:nth-child(2),.ui.on .col>.cd:nth-child(2),.ui.on .row3>.cd:nth-child(2){animation-delay:.27s}
+.ui.on .ct>:nth-child(3),.ui.on .col>.cd:nth-child(3),.ui.on .row3>.cd:nth-child(3){animation-delay:.36s}
+.ui.on .ct>:nth-child(4){animation-delay:.45s}
+@keyframes cdIn{from{opacity:0;transform:translateY(16px)}}
+.pstage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 38%,rgba(254,80,0,.24) 49.6%,#fe5000 50%,transparent 50.3%);transform:translateX(-101%)}
+.pstage.sw::after{animation:psw .85s cubic-bezier(.3,.5,.2,1)}
+@keyframes psw{from{transform:translateX(-62%)}to{transform:translateX(62%)}}
+@media(prefers-reduced-motion:reduce){.ui.on .cd,.pstage.sw::after{animation:none!important}}
+.ui svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.ui.drk{background:#0f1419;color:#d5dbe0}
+.ui.drk aside{background:#0a0e12;border-color:#1c242c}
+.ui.drk .ni{color:#7d8791}.ui.drk .ni.on{background:#1b232b;color:#fff;box-shadow:none}
+.ui.drk .tb{border-color:#1c242c;color:#8a949e}.ui.drk .tb b{color:#fff}
+.ui.drk .tbr em{background:rgba(43,191,106,.16);color:#58d68d}
+.ui.drk .tbr button{background:#1b232b;border-color:#2a343e;color:#e6eaee}
+.ui.drk .ct{background:#0f1419}
+.ui.drk .cd{background:#151c23;border-color:#222b34}
+.ui.drk th{border-color:#222b34;color:#7d8791}.ui.drk td{border-color:#1b232b}
+.ui.drk .kp small,.ui.drk .mut{color:#7d8791}
+.ui.drk .br b{background:linear-gradient(90deg,var(--acc) var(--w),#222b34 var(--w))}
+.ui.drk .br em,.ui.drk .lg{color:#9aa4ae}
+.ui.drk .tg2.p{background:rgba(43,191,106,.18);color:#58d68d}.ui.drk .tg2.f{background:rgba(232,64,44,.22);color:#ff7a66}.ui.drk .tg2.w{background:rgba(242,178,51,.18);color:#f2c14e}
+.ui.rail{grid-template-columns:46px minmax(0,1fr)}
+.ui.rail aside{align-items:center;padding:10px 0;gap:6px}.ui.rail .ub{padding:0 0 10px}.ui.rail .ni{width:30px;height:30px;padding:0;display:grid;place-items:center}
+.ui.rail .us{width:8px;height:8px;padding:0;border-radius:50%;background:#2bbf6a;margin-bottom:4px}
+.crp{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.crp i{aspect-ratio:1;border-radius:4px;border:1px solid var(--acc);background:linear-gradient(118deg,transparent 45%,#ffc3a3 47%,#ffc3a3 49%,transparent 51%),radial-gradient(circle at 30% 30%,#43505b,#1a2128)}
+.crp i:nth-child(2){background:linear-gradient(64deg,transparent 52%,#ffc3a3 54%,#ffc3a3 55%,transparent 57%),radial-gradient(circle at 70% 40%,#43505b,#1a2128)}
+.crp i:nth-child(3){background:radial-gradient(circle at 58% 44%,#ffc3a3 0 7%,transparent 9%),radial-gradient(circle at 40% 60%,#43505b,#1a2128)}
+.crp i:nth-child(4){background:linear-gradient(160deg,transparent 40%,#ffc3a3 42%,#ffc3a3 44%,transparent 46%),radial-gradient(circle at 50% 30%,#43505b,#1a2128)}
+.crp i:nth-child(5){background:radial-gradient(circle at 34% 62%,#ffc3a3 0 6%,transparent 8%),radial-gradient(circle at 66% 36%,#43505b,#1a2128)}
+.ui.top{grid-template-columns:minmax(0,1fr);grid-template-rows:40px minmax(0,1fr)}
+.ui.top aside{flex-direction:row;align-items:center;border-right:0;border-bottom:1px solid #eceef1;padding:0 12px;gap:4px;background:#fff}
+.ui.top .ub{padding:0 14px 0 0}.ui.top .ni{white-space:nowrap}.ui.top .ni.on{background:#fff0e8;color:#c44000;box-shadow:none}
+.ui.top .us{margin:0 0 0 auto;white-space:nowrap}
+.ui.top main{grid-template-rows:minmax(0,1fr)}.ui.top .tb{display:none}
+.ui.cadv,.ui.cadv .ct{background:#081726}.ui.cadv aside{background:#061220;border-color:#12283d}.ui.cadv .cd{background:#0c2136;border-color:#16324c}.ui.cadv .tb{border-color:#12283d}
+.ui.cadv .ni.on{background:var(--acc)}
+.ui.cadv .cad{padding:6px 6px 5px;display:block;background:#081726}
+.mn{display:flex;gap:13px;align-items:center}.mn .fn{color:#7fa3c2;font:500 10px ui-monospace,Menlo,monospace;margin-left:8px}
+.g-dax2{grid-template-rows:auto minmax(0,1fr)}
+.cst{display:flex;gap:16px;font:500 9.5px ui-monospace,Menlo,monospace;color:#7fa3c2;padding:6px 3px 0}.cst .ok{margin-left:auto;color:#58d68d}
+.row3{display:grid;grid-template-columns:1fr 1.3fr 1.35fr;gap:10px;min-height:0;align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;column-gap:10px}
+.ui.cadv .ri{border-color:#16324c;white-space:nowrap}.ui.cadv .lay i{border-color:#2a4a66}
+.ipn{flex:none;width:15px;height:15px;border-radius:50%;background:#ff4a3a;color:#fff;font:700 9px/15px "Inter Tight",sans-serif;text-align:center}
+.ui.qa .ct{background:#f6f3ee;grid-template-columns:minmax(0,1fr) 236px}
+.doc{background:#eef0f2}
+.pg{background:#fff;border:1px solid #e3e6e9;border-radius:4px;padding:12px;box-shadow:0 8px 16px -10px rgba(0,0,0,.3);margin-bottom:8px}
+.pg h6{margin:0 0 8px;font:700 10.5px "Noto Sans KR",sans-serif}
+.pg p{height:5px;border-radius:3px;background:#e9ecef;margin:6px 0}.pg p.s{width:62%}
+.pg mark{display:block;background:#ffe9dc;border-left:3px solid var(--acc);padding:6px 8px;font-size:9.5px;line-height:1.5;color:#1f2328;margin:8px 0}
+.pact .wb{cursor:pointer;gap:9px}
+.pact .ply{width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.vm{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px}
+.vm[hidden]{display:none}
+.vmb{position:absolute;inset:0;background:rgba(8,12,16,.74);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.vmd{position:relative;width:min(980px,100%);max-height:100%;overflow:auto;background:#0f1419;border-radius:16px;box-shadow:0 40px 100px -30px rgba(0,0,0,.8);color:#fff;animation:vmIn .35s cubic-bezier(.2,.75,.2,1)}
+@keyframes vmIn{from{opacity:0;transform:translateY(18px) scale(.97)}}
+@media(prefers-reduced-motion:reduce){.vmd{animation:none}}
+.vmh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
+.vmh small{display:block;font:600 11px "Inter Tight",sans-serif;color:var(--acc);letter-spacing:.08em}.vmh b{font:700 18px "Inter Tight","Noto Sans KR",sans-serif}
+.vmx{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:none;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.vmx:hover{background:rgba(255,255,255,.12)}.vmx:focus-visible,#vmP:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.vm canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.vmf{display:flex;align-items:center;gap:14px;padding:12px 18px}
+#vmP{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:var(--acc);cursor:pointer;position:relative}
+#vmP::before{content:"";position:absolute;left:12px;top:11px;width:4px;height:14px;border-left:4px solid #fff;border-right:4px solid #fff}
+#vmP.pa::before{left:14px;top:10px;width:0;height:0;border:0 solid transparent;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.vmg{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}.vmg i{display:block;height:100%;width:0;background:var(--acc)}
+#vmTm{font:500 12px "Inter Tight",sans-serif;color:#aab3bb;font-variant-numeric:tabular-nums}
+.vmn{margin:0;padding:0 18px 16px;font-size:13px;color:#aab3bb}
 .ui aside{background:#f7f8fa;border-right:1px solid #eceef1;padding:12px 8px;display:flex;flex-direction:column;gap:2px}
 .ub{display:flex;align-items:center;gap:6px;font:700 11.5px "Inter Tight",sans-serif;padding:2px 4px 12px;white-space:nowrap}
 .ub i{flex:none;width:14px;height:14px;border-radius:5px;background:var(--acc)}
@@ -342,7 +420,7 @@ header p{font-size:14px;color:#4a4f54;max-width:40ch;margin:0 0 30px}
 .tb b{color:#111}
 .tbr{display:flex;align-items:center;gap:10px}
 .tbr em{font-style:normal;font-size:10px;color:#2a7a4f;background:#e9f6ef;padding:3px 8px;border-radius:999px}
-.tbr button{font:600 10.5px inherit;border:1px solid #dfe2e5;background:#fff;border-radius:6px;padding:5px 10px;color:#1f2328}
+.tbr button{font:600 10.5px "Inter Tight","Noto Sans KR",sans-serif;border:1px solid #dfe2e5;background:#fff;border-radius:6px;padding:5px 10px;color:#1f2328}
 .tbr button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .ct{padding:12px;display:grid;gap:10px;min-height:0;background:#fbfbfc}
 .col{display:grid;gap:10px;align-content:start;min-width:0}
@@ -410,7 +488,7 @@ tr.sel td{color:#c44000;font-weight:600}
 .s4>.w{position:relative}
 .c4o{position:absolute;border-radius:50%;filter:blur(50px);pointer-events:none}
 .gl{background:rgba(255,255,255,.5);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);border:1px solid rgba(255,255,255,.85);box-shadow:0 24px 60px -36px rgba(60,30,10,.4),inset 0 1px 0 rgba(255,255,255,.9)}
-.s5{position:relative;overflow:hidden;padding:clamp(72px,12vh,128px) 0 clamp(56px,9vh,96px);background:#fff;border-top:1px solid rgba(17,17,17,.08);border-bottom:1px solid rgba(17,17,17,.08)}
+.s5{position:relative;overflow:hidden;padding:clamp(72px,12vh,128px) 0 clamp(56px,9vh,96px);background:#fff}
 .pp{position:relative}
 .s5 .lead2{color:#5b6064}
 .sx{font:500 clamp(32px,3.4vw,50px)/1.22 "Inter Tight","Noto Sans KR",sans-serif;letter-spacing:-.03em;margin:0 0 14px;color:#111;word-break:keep-all}
@@ -441,7 +519,7 @@ tr.sel td{color:#c44000;font-weight:600}
 @media(prefers-reduced-motion:reduce){.c4,.c4 .ph img{transition:none;transform:none}}
 .pc{text-align:center;padding:0 clamp(16px,3vw,48px);margin-bottom:0}
 .pc .lead2{margin:0 auto}
-.why h2 .pk{margin:0 0 6px;text-shadow:none;letter-spacing:0}
+.wsc h2 .pk{margin:0 0 6px;text-shadow:none;letter-spacing:0}
 .pk{margin:0 0 10px;font:600 clamp(15px,1.2vw,18px)/1.4 "Noto Sans KR",sans-serif;color:var(--acc)}
 .bdg{display:flex;justify-content:center;align-items:center;gap:clamp(8px,2vw,32px);flex-wrap:wrap;margin-top:clamp(20px,3.5vh,36px)}
 .bdg img{display:block;height:clamp(60px,5.6vw,80px);width:auto;padding:0 clamp(10px,1.4vw,20px);background:#f6f6f4;border-radius:12px;border:1px solid rgba(17,17,17,.06)}
@@ -482,13 +560,17 @@ tr.sel td{color:#c44000;font-weight:600}
 .nl i{grid-row:1/3;grid-column:3;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid rgba(17,17,17,.16);font-style:normal;font-size:16px;color:#111;transition:background .25s,color .25s,border-color .25s}
 .nl a:hover{background:#fff3ea}.nl a:hover i{background:var(--acc);border-color:var(--acc);color:#fff}
 .dots{display:flex;align-items:center;gap:8px;margin-bottom:26px;pointer-events:auto}
-.dt{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-.dt::before{content:"";width:8px;height:8px;border-radius:999px;background:#cfd3d7;transition:width .35s,background .35s}
-.dt.on{width:56px}.dt.on::before{width:48px;background:linear-gradient(90deg,var(--acc) calc(var(--p,1)*100%),#f6c7ad 0)}
+.dots{gap:4px}
+.dt{height:32px;border:0;background:none;padding:0 6px;cursor:pointer;display:flex;align-items:center;gap:0;font:600 13px/1 "Inter Tight",sans-serif;letter-spacing:.04em;color:#a3a9af;transition:color .3s}
+.dt b{font-weight:600;font-variant-numeric:tabular-nums}
+.dt i{display:block;width:0;height:2px;border-radius:2px;background:#e1e4e7;transition:width .45s cubic-bezier(.2,.7,.2,1),margin .45s}
+.dt:hover{color:#4a4f54}
+.dt.on{color:#111}.dt.on i{width:72px;margin-left:10px;background:linear-gradient(90deg,var(--acc) calc(var(--p,0)*100%),#e1e4e7 0)}
+.dtt{font:500 12px/1 "Inter Tight",sans-serif;color:#a3a9af;letter-spacing:.04em;margin:0 6px 0 2px}
 .hpp{width:26px;height:26px;margin-left:6px;border:1px solid rgba(17,17,17,.16);border-radius:50%;background:rgba(255,255,255,.7);color:#33373b;padding:0;display:grid;place-items:center;cursor:pointer}
 .hpp:hover{background:#fff;border-color:rgba(17,17,17,.32)}.hpp:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .hpp svg{width:10px;height:10px;fill:currentColor}.hpp .i2{display:none}.hpp.off .i1{display:none}.hpp.off .i2{display:block}
-.dt:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:999px}
+.dt:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:6px}
 @media(prefers-reduced-motion:reduce){.mq{flex-wrap:wrap;justify-content:center;-webkit-mask-image:none;mask-image:none}.mq>div{animation:none;flex-wrap:wrap;justify-content:center;row-gap:24px;flex:0 1 auto}.mq>div[aria-hidden]{display:none}.cc{transition:none}}
 @media(max-width:979px){
  .cs,.ng,.cr{grid-template-columns:minmax(0,1fr)}
@@ -511,7 +593,7 @@ tr.sel td{color:#c44000;font-weight:600}
  .pst,.ig{grid-template-columns:minmax(0,1fr)}
  .pimg{aspect-ratio:4/3}
 }
-.why h2{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.wsc h2{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}
 @media (prefers-reduced-motion:reduce){.tg{animation:none;opacity:1}.sl,.wheel ul,.mc{transition:none}}
 .lb{gap:8px;padding:6px 10px 6px 7px;min-height:42px;border:1.5px solid rgba(254,80,0,.45);background:rgba(252,253,254,.92);color:#16232e;box-shadow:0 10px 26px rgba(24,38,52,.14),0 0 0 1px rgba(255,255,255,.78);backdrop-filter:blur(12px)}
 .lb::after{left:50%;top:auto;bottom:-7px;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:rgba(252,253,254,.94);border-right:1.5px solid rgba(254,80,0,.45);border-bottom:1.5px solid rgba(254,80,0,.45)}
@@ -553,11 +635,9 @@ header .sl.hs4 h1{font:600 clamp(30px,3.15vw,48px)/1.28 "Noto Sans KR","Inter Ti
 <div id="load">3D 산업 단지를 짓는 중…</div>
 <div id="labels"></div>
 <header>
- <div class="dots" id="hDots" role="group" aria-label="히어로 문구 선택"><button type="button" class="dt on" aria-label="첫 번째 문구"></button><button type="button" class="dt" aria-label="두 번째 문구"></button><button type="button" class="dt" aria-label="세 번째 문구"></button><button type="button" class="dt" aria-label="네 번째 문구"></button><button type="button" class="hpp" id="hPP" aria-label="자동 넘김 멈춤"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i1" d="M3 2h2v8H3zM7 2h2v8H7z"/><path class="i2" d="M3.5 1.8v8.4L10 6z"/></svg></button></div>
+ <div class="dots" id="hDots" role="group" aria-label="히어로 배너 선택"><button type="button" class="dt on" aria-label="첫 번째 배너"><b>01</b><i></i></button><button type="button" class="dt" aria-label="두 번째 배너"><b>02</b><i></i></button><span class="dtt" aria-hidden="true">/ 02</span><button type="button" class="hpp" id="hPP" aria-label="자동 넘김 멈춤"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i1" d="M3 2h2v8H3zM7 2h2v8H7z"/><path class="i2" d="M3.5 1.8v8.4L10 6z"/></svg></button></div>
  <div class="sls">
   <div class="sl on"><h1>Industrial<br>World Model</h1><p>공장과 선박, 탱크와 터미널이 어떻게 움직이는지 이해하고, 예측하고, 시뮬레이션하는 산업 AI를 만듭니다.</p></div>
-  <div class="sl"><h1>See Before<br>You Decide</h1><p>검사 기준과 설계, 배합과 운영 지시를 바꾸기 전에 현장이 어떻게 반응할지 먼저 확인합니다.</p></div>
-  <div class="sl"><h1>One Complex,<br>Five AI</h1><p>SURRO Inspection, MCM, DrawAX, Optima, Q&amp;A. 하나의 산업 단지에서 다섯 가지 AI가 각자의 현장을 맡습니다.</p></div>
   <div class="sl hs4"><p class="hk">2027 스마트공장 구축지원사업</p><h1><em>실패없는 AI공장 구축,</em><br>써로마인드와 시작하세요</h1><ul class="hc"><li>제조AI 우수 솔루션 선정</li><li>AI팩토리 전문기업</li></ul><a class="ob" href="https://surromind.ai/business/gov-support" target="_blank" rel="noopener">지원사업 알아보기<span aria-hidden="true">↗</span></a></div>
  </div>
  <button class="ob" type="button" data-contact>도입 문의<span>→</span></button>
@@ -578,7 +658,8 @@ header .sl.hs4 h1{font:600 clamp(30px,3.15vw,48px)/1.28 "Noto Sans KR","Inter Ti
 </div>
 </section>
 
-<section class="why" id="why" data-dark>
+<section class="why" id="why">
+ <div class="wsc" id="whySc" data-dark>
  <div class="st">
   <img src="img/why.jpg" alt="해 질 녘 하늘에서 내려다본 저장 탱크와 공정 설비가 늘어선 산업 단지" class="c">
   <img src="img/why_bw.jpg" alt="" class="bw" id="whyBw">
@@ -586,21 +667,36 @@ header .sl.hs4 h1{font:600 clamp(30px,3.15vw,48px)/1.28 "Noto Sans KR","Inter Ti
   <canvas id="whyFx" aria-hidden="true"></canvas>
   <h2><span id="w0" class="pk">Why 써로마인드</span><span id="w1">AI의 다음 무대는</span><span id="w2">산업 현장입니다.</span></h2>
  </div>
+ </div>
+ <div class="s5" id="partners">
+ <div class="pp">
+ <div class="w pc">
+  <p class="pk">파트너 &amp; 고객사</p>
+  <h2 class="sx">국내외 주요 기업 및 연구기관이 써로마인드를 신뢰합니다</h2>
+  <p class="lead2">제조, 모빌리티, 국방, 학술 연구 등 다양한 산업 분야에서 검증된 AI 파트너십</p>
+  <div class="bdg"><img src="img/badge01.png" width="964" height="352" alt="방위사업청 · 방산혁신기업 100"><img src="img/badge02.png" width="976" height="352" alt="M.AX 얼라이언스 · AI 팩토리 · 로봇"></div>
+ </div>
+ <div class="lgp">
+  <div class="mq" id="mq1" role="list" aria-label="파트너와 고객사"></div>
+ </div>
+ </div>
+</div>
 </section>
 
 <section class="prod" id="products">
  <div class="pgeo" aria-hidden="true"><svg id="pGeo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"></svg></div>
  <div class="pin"><div class="w">
-  <div class="ah"><div><p class="pk">제품</p><h2 class="sx">현장의 판단을 돕는 <br>다섯 가지 AI</h2></div><div class="pact"><button class="ob" type="button" data-contact>도입 문의<span>→</span></button><a class="wb" id="pGo" href="#top">3D 현장에서 보기 ↗</a></div></div>
+  <div class="ah"><div><p class="pk">제품</p><h2 class="sx">현장의 판단을 돕는 <br>다섯 가지 AI</h2></div><div class="pact"><button class="ob" type="button" data-contact>도입 문의<span>→</span></button><button class="wb" id="pGo" type="button" aria-haspopup="dialog"><span class="ply" aria-hidden="true"></span>해당 서비스 영상 보기</button></div></div>
   <div class="ag">
    <ol class="al" id="aL"></ol>
    <div class="as"><div class="shot"><div class="pstage" id="pstage"><div class="pscale" id="pscale">
 
- <div class="ui on" id="ui0" role="group" aria-labelledby="pt0">
-  <aside><div class="ub"><i></i>SURRO Inspection</div><div class="ni on">검사 라인</div><div class="ni">판정 보정</div><div class="ni">재학습</div><div class="ni">검사 리포트</div><div class="ni">설정</div><div class="us">LINE 02 · 가동 중</div></aside>
+ <div class="ui on drk rail" id="ui0" role="group" aria-labelledby="pt0">
+  <aside><div class="ub"><i></i></div><div class="ni on"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/><circle cx="8" cy="8" r="1.6"/></svg></div><div class="ni"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 10l2-3 2 2 2-3"/></svg></div><div class="ni"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 3v2.5h-2.5"/></svg></div><div class="ni"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h8v11H4zM6 6h4M6 8.5h4M6 11h2.5"/></svg></div><div class="ni"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="2"/><path d="M8 2v2M8 12v2M2 8h2M12 8h2M3.8 3.8l1.4 1.4M10.8 10.8l1.4 1.4M12.2 3.8l-1.4 1.4M5.2 10.8l-1.4 1.4"/></svg></div><div class="us"></div></aside>
   <main><div class="tb"><span>검사 라인 / <b>LINE 02</b></span><span class="tbr"><em>실시간</em><button type="button" tabindex="-1">리포트 내보내기</button></span></div>
    <div class="ct g-vis">
-    <div class="cd wf"><div class="ch">W-2412-1187 <span class="tg2 f">FAIL</span></div><canvas id="uiWafer" width="420" height="420"></canvas><div class="lg"><span><i class="gp"></i>양품 칩 214</span><span><i class="gf"></i>불량 칩 6</span><span>기존 검사 장비 연동</span></div></div>
+    <div class="col"><div class="cd wf"><div class="ch">W-2412-1187 <span class="tg2 f">FAIL</span></div><canvas id="uiWafer" width="420" height="420"></canvas><div class="lg"><span><i class="gp"></i>양품 칩 214</span><span><i class="gf"></i>불량 칩 6</span><span>기존 검사 장비 연동</span></div></div>
+     <div class="cd"><div class="ch">결함 크롭 <span class="mut">불량 칩 6 중 5</span></div><div class="crp"><i></i><i></i><i></i><i></i><i></i></div></div></div>
     <div class="col">
      <div class="cd"><div class="ch">결함 유형</div><div class="br"><span>스크래치</span><b style="--w:64%"></b><em>4</em></div><div class="br"><span>파티클</span><b style="--w:32%"></b><em>2</em></div><div class="br"><span>얼룩</span><b style="--w:0%"></b><em>0</em></div></div>
      <div class="cd kp k4"><div><small>오늘 검사</small><strong>1,284</strong></div><div><small>재가공</small><strong>41</strong></div><div><small>불량</small><strong>23</strong></div><div><small>재학습 대기</small><strong>12건</strong></div></div>
@@ -609,25 +705,26 @@ header .sl.hs4 h1{font:600 clamp(30px,3.15vw,48px)/1.28 "Noto Sans KR","Inter Ti
    </div></main>
  </div>
 
- <div class="ui" id="ui1" role="group" aria-labelledby="pt1">
-  <aside><div class="ub"><i></i>SURRO MCM</div><div class="ni on">시험셀</div><div class="ni">설비 목록</div><div class="ni">이상 신호</div><div class="ni">정상 패턴 학습</div><div class="ni">리포트</div><div class="us">CELL 03 · 측정 중</div></aside>
+ <div class="ui top" id="ui1" role="group" aria-labelledby="pt1">
+  <aside><div class="ub"><i></i>SURRO MCM</div><div class="ni on">시험셀</div><div class="ni">설비 목록</div><div class="ni">이상 신호</div><div class="ni">정상 패턴 학습</div><div class="ni">리포트</div><div class="us">CELL 03 · ENG-2412-0381 · 측정 중</div></aside>
   <main><div class="tb"><span>시험셀 / <b>CELL 03</b> · ENG-2412-0381</span><span class="tbr"><em>실시간</em><button type="button" tabindex="-1">재학습</button></span></div>
    <div class="ct g-mcm">
     <div class="cd kp k4"><div><small>RPM</small><strong>1,800</strong></div><div><small>진동 RMS</small><strong class="wn">7.8 mm/s</strong></div><div><small>이상 점수</small><strong class="wn">0.91</strong></div><div><small>판정</small><strong><span class="tg2 f big">FAIL</span></strong></div></div>
-    <div class="cd"><div class="ch">진동 파형 <span class="mut">가속도계 A1 · 2 s</span></div><canvas id="uiVib" width="1000" height="200"></canvas></div>
-    <div class="cd"><div class="ch">소음 스펙트럼 <span class="mut">초록 띠: 학습한 정상 패턴</span></div><canvas id="uiSpec" width="560" height="220"></canvas></div>
+    <div class="cd"><div class="ch">진동 파형 <span class="mut">가속도계 A1 · 2 s</span></div><canvas id="uiVib" width="1000" height="140"></canvas></div>
+    <div class="cd"><div class="ch">소음 스펙트럼 <span class="mut">초록 띠: 학습한 정상 패턴</span></div><canvas id="uiSpec" width="560" height="186"></canvas></div>
     <div class="cd"><div class="ch">오늘 시험한 엔진 <span class="mut">원인 후보: 베어링</span></div><table><tr><th>엔진</th><th>이상 점수</th><th>결과</th></tr><tr><td>ENG-0381</td><td>0.91</td><td><span class="tg2 f">불량</span></td></tr><tr><td>ENG-0380</td><td>0.12</td><td><span class="tg2 p">정상</span></td></tr><tr><td>ENG-0379</td><td>0.48</td><td><span class="tg2 w">주의</span></td></tr><tr><td>ENG-0378</td><td>0.09</td><td><span class="tg2 p">정상</span></td></tr></table></div>
    </div></main>
  </div>
 
- <div class="ui" id="ui2" role="group" aria-labelledby="pt2">
-  <aside><div class="ub"><i></i>SURRO DrawAX</div><div class="ni">도면 인식</div><div class="ni on">자동 검사</div><div class="ni">검사 규칙</div><div class="ni">데이터 내보내기</div><div class="ni">설정</div><div class="ft2"><div class="fd">CONTAINER_SHIP</div><div class="on2">BALLAST_PID_R03.pdf</div><div>FUEL_OIL_PID_R01.pdf</div><div>BILGE_PID_R02.pdf</div></div></aside>
-  <main><div class="tb"><span>자동 검사 / <b>BALLAST_PID_R03</b></span><span class="tbr"><em>인식·검사 완료</em><button type="button" tabindex="-1">CSV·JSON 내보내기</button></span></div>
-   <div class="ct g-dax">
-    <div class="cd cad"><canvas id="uiPlan" width="900" height="460"></canvas></div>
-    <div class="col">
-     <div class="cd"><div class="ch">인식 결과</div><label class="lay"><i style="background:#ff8a4c"></i>심볼 26</label><label class="lay"><i style="background:#78dcff"></i>배관선 20</label><label class="lay"><i style="background:#fff"></i>연결점 15</label><label class="lay"><i style="background:#ff4a3a"></i>이슈 2</label></div>
-     <div class="cd"><div class="ch">규칙 검사 <span class="mut">4개 규칙</span></div><div class="ri"><span class="tg2 f">위반</span>밸브 태그 누락</div><div class="ri"><span class="tg2 f">위반</span>계기 연결 불일치</div><div class="ri"><span class="tg2 p">통과</span>배관 끊김 없음</div><div class="ri"><span class="tg2 p">통과</span>심볼 규격 일치</div></div>
+ <div class="ui drk rail cadv" id="ui2" role="group" aria-labelledby="pt2">
+  <aside><div class="ub"><i></i></div><div class="ni"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2l9 5-4 1.2L6.5 13z"/></svg></div><div class="ni"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12M8 2l-2 2M8 2l2 2M8 14l-2-2M8 14l2-2M2 8l2-2M2 8l2 2M14 8l-2-2M14 8l-2 2"/></svg></div><div class="ni"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.2"/><path d="M10.2 10.2L14 14M5.4 7h3.2M7 5.4v3.2"/></svg></div><div class="ni on"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="4" width="11" height="8" stroke-dasharray="2 1.6"/></svg></div><div class="ni"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 11.5l9.5-9.5 2.5 2.5L4.5 14zM5 9l1.5 1.5M7.2 6.8l1.5 1.5M9.4 4.6l1.5 1.5"/></svg></div><div class="ni"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5l6 3-6 3-6-3zM2 8.5l6 3 6-3M2 11.5l6 3 6-3"/></svg></div></aside>
+  <main><div class="tb"><span class="mn"><b>DrawAX</b><span>파일</span><span>보기</span><span>인식</span><span>검사</span><span>내보내기</span><span class="fn">BALLAST_PID_R03.dxf</span></span><span class="tbr"><em>인식·검사 완료</em><button type="button" tabindex="-1">CSV·JSON 내보내기</button></span></div>
+   <div class="ct g-dax2">
+    <div class="cd cad"><canvas id="uiPlan" width="1526" height="539"></canvas><div class="cst"><span>X 345.00&nbsp; Y 118.00</span><span>SCALE N.T.S</span><span>LAYER PIPE · VALVE · INST · EQUIP</span><span class="ok">인식 51 / 51</span></div></div>
+    <div class="row3">
+     <div class="cd"><div class="ch">인식 결과</div><div class="two"><label class="lay"><i style="background:#ff8a4c"></i>심볼 38</label><label class="lay"><i style="background:#78dcff"></i>계기 13</label><label class="lay"><i style="background:#00e5e5"></i>배관선 23</label><label class="lay"><i style="background:#ff4a3a"></i>이슈 2</label></div></div>
+     <div class="cd"><div class="ch">규칙 검사 <span class="mut">4개 규칙</span></div><div class="two"><div class="ri"><span class="tg2 f">위반</span>계기 연결 불일치</div><div class="ri"><span class="tg2 p">통과</span>배관 끊김 없음</div><div class="ri"><span class="tg2 f">위반</span>조작기 표기 누락</div><div class="ri"><span class="tg2 p">통과</span>심볼 규격 일치</div></div></div>
+     <div class="cd"><div class="ch">이슈 <span class="mut">도면 위 번호</span></div><div class="ri"><b class="ipn">1</b>AT-402 · 신호선이 BCC에 연결되지 않음</div><div class="ri"><b class="ipn">2</b>BV-060 · 원격 조작기 표기 누락</div></div>
     </div>
    </div></main>
  </div>
@@ -645,7 +742,7 @@ header .sl.hs4 h1{font:600 clamp(30px,3.15vw,48px)/1.28 "Noto Sans KR","Inter Ti
    </div></main>
  </div>
 
- <div class="ui" id="ui4" role="group" aria-labelledby="pt4">
+ <div class="ui qa" id="ui4" role="group" aria-labelledby="pt4">
   <aside><div class="ub"><i></i>SURRO Q&amp;A</div><div class="ni on">새 질문</div><div class="hs">오늘</div><div class="ni sm">야드 크레인 일일 점검 항목</div><div class="ni sm">위험물 컨테이너 장치 기준</div><div class="hs">어제</div><div class="ni sm">스프레더 교체 절차</div><div class="ni sm">게이트 반입 서류</div></aside>
   <main><div class="tb"><span>문서 질의응답 / <b>운영 매뉴얼</b></span><span class="tbr"><em>폐쇄망 · 사내 문서</em><button type="button" tabindex="-1">대화 공유</button></span></div>
    <div class="ct g-qa">
@@ -655,7 +752,9 @@ header .sl.hs4 h1{font:600 clamp(30px,3.15vw,48px)/1.28 "Noto Sans KR","Inter Ti
       <div class="cite"><b>야드 크레인 운영 매뉴얼.pdf · 12쪽</b><span>“작업 시작 전 와이어로프, 브레이크, 주행 레일, 비상정지 버튼을 점검하고 그 결과를 점검표에 기록한다.”</span></div></div></div>
      <div class="inp">질문을 입력하세요<span>↑</span></div>
     </div>
-    <div class="cd"><div class="ch">출처 문서</div><div class="src"><b>야드 크레인 운영 매뉴얼.pdf</b><span>12쪽 · 3.2 일일 점검</span></div><div class="src"><b>장비 점검표 양식.hwpx</b><span>1쪽 · 일일 점검란</span></div><div class="src"><b>정비 절차서.docx</b><span>8쪽 · 와이어로프 교체 기준</span></div></div>
+    <div class="cd doc"><div class="ch">야드 크레인 운영 매뉴얼.pdf <span class="mut">12 / 48쪽</span></div>
+     <div class="pg"><h6>3.2 일일 점검</h6><p></p><p></p><p class="s"></p><mark>작업 시작 전 와이어로프, 브레이크, 주행 레일, 비상정지 버튼을 점검하고 그 결과를 점검표에 기록한다.</mark><p></p><p class="s"></p><p></p></div>
+     <div class="src"><b>장비 점검표 양식.hwpx</b><span>1쪽 · 일일 점검란</span></div><div class="src"><b>정비 절차서.docx</b><span>8쪽 · 와이어로프 교체 기준</span></div></div>
    </div></main>
  </div>
 
@@ -670,50 +769,49 @@ header .sl.hs4 h1{font:600 clamp(30px,3.15vw,48px)/1.28 "Noto Sans KR","Inter Ti
  <div class="w">
   <div class="sh"><div><p class="pk">도입 사례</p><h2 class="sx">현장에서 검증한 결과</h2><p class="lead2">고객사 현장에 적용해 확인한 지표입니다.</p></div><a class="wb" href="https://surromind.ai/contents/insight" target="_blank" rel="noopener">사례 전체 보기 ↗</a></div>
   <div class="cs">
-   <div class="cw"><a class="c4" href="https://surromind.ai/contents/insight/19" target="_blank" rel="noopener"><div class="ph"><img src="img/t0.jpg" alt="검사 장비 아래 놓인 웨이퍼" loading="lazy"><div class="bd"><div><b>98.5%</b><span>판정 정확도</span></div><div><b>310%</b><span>육안 검사 대비 처리량 향상</span></div></div></div><small>SURRO Inspection</small><h3>반도체 패키징 초정밀 부품 검사</h3><i>사례 읽기 ↗</i></a></div>
-   <div class="cw"><a class="c4" href="https://surromind.ai/contents/insight/21" target="_blank" rel="noopener"><div class="ph"><img src="img/t9.jpg" alt="시험대 위에서 측정 중인 엔진" loading="lazy"><div class="bd"><div><b>96%</b><span>진단 정확도</span></div><div><b>28%p</b><span>기존 대비 정확도 향상</span></div></div></div><small>SURRO MCM</small><h3>자동차 엔진 소음 진단</h3><i>사례 읽기 ↗</i></a></div>
-   <div class="cw"><a class="c4" href="https://surromind.ai/contents/insight/52" target="_blank" rel="noopener"><div class="ph"><img src="img/t2.jpg" alt="교반기가 도는 블렌딩 탱크 단면" loading="lazy"><div class="bd"><div><b>60%</b><span>월 재작업 건수 감소</span></div><div><b>40%</b><span>월 생산량 증가</span></div></div></div><small>SURRO Optima</small><h3>화장품 배합 공정 품질 예측</h3><i>사례 읽기 ↗</i></a></div>
+   <div class="cw"><a class="c4" href="https://surromind.ai/contents/insight/19" target="_blank" rel="noopener"><div class="ph"><img src="img/t0.jpg" alt="클린룸의 검사 현미경과 방진복을 입은 작업자" loading="lazy"><div class="bd"><div><b>98.5%</b><span>판정 정확도</span></div><div><b>310%</b><span>육안 검사 대비 처리량 향상</span></div></div></div><small>SURRO Inspection</small><h3>반도체 패키징 초정밀 부품 검사</h3><i>사례 읽기 ↗</i></a></div>
+   <div class="cw"><a class="c4" href="https://surromind.ai/contents/insight/21" target="_blank" rel="noopener"><div class="ph"><img src="img/t9.jpg" alt="연료 분사 장치가 보이는 자동차 엔진" loading="lazy"><div class="bd"><div><b>96%</b><span>진단 정확도</span></div><div><b>28%p</b><span>기존 대비 정확도 향상</span></div></div></div><small>SURRO MCM</small><h3>자동차 엔진 소음 진단</h3><i>사례 읽기 ↗</i></a></div>
+   <div class="cw"><a class="c4" href="https://surromind.ai/contents/insight/52" target="_blank" rel="noopener"><div class="ph"><img src="img/t2.jpg" alt="클린룸에 놓인 스테인리스 교반 탱크 두 기" loading="lazy"><div class="bd"><div><b>60%</b><span>월 재작업 건수 감소</span></div><div><b>40%</b><span>월 생산량 증가</span></div></div></div><small>SURRO Optima</small><h3>화장품 배합 공정 품질 예측</h3><i>사례 읽기 ↗</i></a></div>
   </div>
  </div>
 </section>
 
-<section class="s5" id="partners">
- <div class="pp">
- <div class="w pc">
-  <p class="pk">파트너 &amp; 고객사</p>
-  <h2 class="sx">국내외 주요 기업 및 연구기관이 써로마인드를 신뢰합니다</h2>
-  <p class="lead2">제조, 모빌리티, 국방, 학술 연구 등 다양한 산업 분야에서 검증된 AI 파트너십</p>
-  <div class="bdg"><img src="img/badge01.png" width="964" height="352" alt="방위사업청 · 방산혁신기업 100"><img src="img/badge02.png" width="976" height="352" alt="M.AX 얼라이언스 · AI 팩토리 · 로봇"></div>
- </div>
- <div class="lgp">
-  <div class="mq" id="mq1" role="list" aria-label="파트너와 고객사"></div>
- </div>
- </div>
-</section>
 
 <section class="s6" id="news">
  <span class="c4o" style="left:-4%;top:46%;width:340px;height:340px;background:rgba(254,80,0,.26)"></span><span class="c4o" style="left:38%;top:20%;width:280px;height:280px;background:rgba(255,170,90,.34)"></span><span class="c4o" style="right:2%;top:52%;width:320px;height:320px;background:rgba(110,150,210,.26)"></span>
  <div class="w">
   <div class="sh"><div><p class="pk">뉴스룸</p><h2 class="sx">써로마인드 소식</h2><p class="lead2">보도자료와 인사이트, 공지사항을 전합니다.</p></div><a class="wb" id="nAll" href="https://surromind.ai/newsroom/press-release" target="_blank" rel="noopener">전체 보기 ↗</a></div>
-  <div class="nt" role="tablist" aria-label="소식 종류">
-   <button type="button" role="tab" class="on" aria-selected="true" aria-controls="nPane">보도자료</button>
-   <button type="button" role="tab" aria-selected="false" aria-controls="nPane" tabindex="-1">인사이트 / 블로그</button>
-   <button type="button" role="tab" aria-selected="false" aria-controls="nPane" tabindex="-1">공지사항</button>
-  </div>
-  <div class="ng" id="nPane" role="tabpanel" aria-live="polite">
+  <div class="ng" id="nPane">
    <a class="nf" id="nF" target="_blank" rel="noopener"><svg id="nFg" viewBox="0 0 600 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg><small id="nFc"></small><h3 id="nFt"></h3><p id="nFx"></p><span><time id="nFd"></time><i>자세히 보기 ↗</i></span></a>
    <ul class="nl" id="nL"></ul>
   </div>
  </div>
 </section>
 
+<div class="vm" id="vm" hidden role="dialog" aria-modal="true" aria-labelledby="vmT"><div class="vmb" data-vmx></div>
+ <div class="vmd"><div class="vmh"><div><small id="vmN">01 / 05</small><b id="vmT">SURRO Inspection</b></div><button type="button" class="vmx" data-vmx aria-label="닫기">×</button></div>
+  <canvas id="vmC" width="1280" height="720"></canvas>
+  <div class="vmf"><button type="button" id="vmP" aria-label="일시정지"></button><div class="vmg"><i id="vmG"></i></div><span id="vmTm">0:00 / 0:09</span></div>
+  <p class="vmn" id="vmD"></p></div></div>
 <footer class="fy" data-dark id="contact"><canvas aria-hidden="true"></canvas>
-<div class="fzn"><div><h2>뉴스레터 구독</h2><p>써로마인드의 최신 소식과 산업별 AI 기술 인사이트를 이메일로 받아보세요.</p></div>
-<form class="fzf" id="nlF" novalidate><div class="fzi"><input type="email" id="nlE" placeholder="이메일 주소를 입력해 주세요" aria-label="이메일 주소" autocomplete="email" required><button type="submit" aria-label="구독하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
-<label><input type="checkbox" id="nlC" required><span>만 14세 이상이며, <a href="https://surromind.ai/privacy-policy" target="_blank" rel="noopener">개인정보처리방침</a>에 동의합니다.</span></label><p class="fzg" id="nlM" role="status" aria-live="polite"></p></form></div>
-<div class="fzm"><img src="img/logo.svg" alt="SURROMIND"><nav aria-label="푸터 메뉴"><a href="#why">회사소개</a><a href="#products">솔루션</a><a href="#cases">사업분야</a><a href="#news">뉴스룸</a><a href="https://surromind.ai/contents/insight" target="_blank" rel="noopener">콘텐츠</a><button type="button" data-contact>문의</button></nav></div>
-<div class="fyw" role="img" aria-label="Making AI, Empowering People"></div>
-<div class="fzb"><address>서울특별시 관악구 남부순환로 1802 관악캠퍼스타워 2층<br><a href="tel:02-872-5127">02-872-5127</a><br><a href="mailto:contact@surromind.ai">contact@surromind.ai</a></address><div class="fzr"><div class="fzs"><a href="https://kr.linkedin.com/company/surromindai" target="_blank" rel="noopener" aria-label="LinkedIn (새 탭)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-.95 1.82-1.95 3.75-1.95 4 0 4.75 2.5 4.75 5.8V21h-4v-5.1c0-1.25-.03-2.85-1.8-2.85s-2.06 1.35-2.06 2.75V21h-4V9.75Z"/></svg></a><a href="https://youtube.com/@surromindtv3556" target="_blank" rel="noopener" aria-label="YouTube (새 탭)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.85C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.45A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.85c1.6.45 7.8.45 7.8.45s6.2 0 7.8-.45a2.6 2.6 0 0 0 1.8-1.85A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg></a><a href="https://blog.naver.com/surromind" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 탭)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-5.6L12 20.5 9.6 17H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm3.2 3.6v6h1.3v-.5c.3.4.8.6 1.3.6 1.2 0 2-1 2-2.2s-.8-2.2-2-2.2c-.5 0-1 .2-1.3.6V7.6H7.2Zm2.3 2.9c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1Zm3.3-2.9v6h1.3v-6h-1.3Zm4.3 1.7c-1.3 0-2.2 1-2.2 2.2s.9 2.2 2.2 2.2 2.2-1 2.2-2.2-.9-2.2-2.2-2.2Zm0 1.2c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1Z" fill-rule="evenodd"/></svg></a></div><small>© Surromind Co., Ltd. All rights reserved.</small></div></div>
+<div class="fzt">
+ <div class="fzn">
+  <p class="fzk"><i></i>NEWSLETTER</p>
+  <h2>산업 AI 인사이트,<br>메일함으로 먼저 받아보세요</h2>
+  <form class="fzf" id="nlF" novalidate>
+   <div class="fzi"><svg class="fzmail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><input type="email" id="nlE" placeholder="name@company.com" aria-label="이메일 주소" autocomplete="email" required><button type="submit">구독하기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+   <label><input type="checkbox" id="nlC" required><span>만 14세 이상이며, <a href="https://surromind.ai/privacy-policy" target="_blank" rel="noopener">개인정보처리방침</a>에 동의합니다.</span></label>
+   <p class="fzg" id="nlM" role="status" aria-live="polite"></p>
+  </form>
+  <ul class="fzp"><li>도입 사례와 기술 인사이트</li><li>지원사업·행사 소식</li><li>언제든 수신 거부</li></ul>
+ </div>
+ <div class="fzm">
+  <nav aria-label="푸터 메뉴"><b>바로가기</b><a href="#why">회사소개</a><a href="#products">솔루션</a><a href="#cases">사업분야</a><a href="#news">뉴스룸</a><a href="https://surromind.ai/contents/insight" target="_blank" rel="noopener">콘텐츠</a><button type="button" data-contact>문의</button></nav>
+  <address><b>연락처</b>서울특별시 관악구 남부순환로 1802<br>관악캠퍼스타워 2층<br><a href="tel:02-872-5127">02-872-5127</a><br><a href="mailto:contact@surromind.ai">contact@surromind.ai</a></address>
+ </div>
+</div>
+<div class="fyw" role="img" aria-label="SURROMIND"></div>
+<div class="fzb"><small>© Surromind Co., Ltd. All rights reserved.</small><div class="fzs"><a href="https://kr.linkedin.com/company/surromindai" target="_blank" rel="noopener" aria-label="LinkedIn (새 탭)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-.95 1.82-1.95 3.75-1.95 4 0 4.75 2.5 4.75 5.8V21h-4v-5.1c0-1.25-.03-2.85-1.8-2.85s-2.06 1.35-2.06 2.75V21h-4V9.75Z"/></svg></a><a href="https://youtube.com/@surromindtv3556" target="_blank" rel="noopener" aria-label="YouTube (새 탭)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.85C18.2 4.9 12 4.9 12 4.9s-6.2 0-7.8.45A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.85c1.6.45 7.8.45 7.8.45s6.2 0 7.8-.45a2.6 2.6 0 0 0 1.8-1.85A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15.2V8.8l5.4 3.2L10 15.2Z"/></svg></a><a href="https://blog.naver.com/surromind" target="_blank" rel="noopener" aria-label="네이버 블로그 (새 탭)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-5.6L12 20.5 9.6 17H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm3.2 3.6v6h1.3v-.5c.3.4.8.6 1.3.6 1.2 0 2-1 2-2.2s-.8-2.2-2-2.2c-.5 0-1 .2-1.3.6V7.6H7.2Zm2.3 2.9c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1Zm3.3-2.9v6h1.3v-6h-1.3Zm4.3 1.7c-1.3 0-2.2 1-2.2 2.2s.9 2.2 2.2 2.2 2.2-1 2.2-2.2-.9-2.2-2.2-2.2Zm0 1.2c.6 0 1 .4 1 1s-.4 1-1 1-1-.4-1-1 .4-1 1-1Z" fill-rule="evenodd"/></svg></a></div></div>
 </footer>
 
 <div id="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mT">
@@ -1789,6 +1887,22 @@ function setNetFade(f){NF=f;for(const m of fadeMats)m.opacity=m.userData.b*f;for
 
 /* ---------------- DrawAX: deck plan drawn over the tanker, seen from above ---------------- */
 const PL={W:34,H:12};
+const PIDI=[["e","SC-01",0.026,0.5514,0.0505,0.6264],["e","SC-02",0.026,0.6958,0.0505,0.7708],["v","BV-001",0.0591,0.5486,0.0703,0.6033],["v","BV-002",0.0591,0.6931,0.0703,0.7478],["s","ST-01",0.0828,0.5708,0.0975,0.6069],["s","ST-02",0.0828,0.7153,0.0975,0.7514],["v","BV-011",0.1748,0.5208,0.186,0.5756],["p","BP-01",0.1951,0.5306,0.2167,0.5986],["v","NR-011",0.2224,0.5064,0.2325,0.5381],["v","BV-012",0.2224,0.4675,0.2417,0.4992],["i","PI-101",0.1439,0.4911,0.158,0.5311],["i","PT-111",0.242,0.5578,0.2561,0.5978],["v","BV-021",0.263,0.5208,0.2742,0.5756],["p","BP-02",0.2833,0.5306,0.3049,0.5986],["v","NR-021",0.3106,0.5064,0.3208,0.5381],["v","BV-022",0.3106,0.4675,0.3299,0.4992],["i","PI-102",0.2322,0.4911,0.2463,0.5311],["i","PT-112",0.3302,0.5578,0.3443,0.5978],["e","BWT-01",0.3828,0.4069,0.4466,0.5042],["v","BV-031",0.4111,0.3208,0.4223,0.3756],["v","BV-030",0.3689,0.4411,0.3801,0.47],["i","FT-401",0.4929,0.5189,0.5071,0.5589],["i","AT-402",0.5184,0.5189,0.5325,0.5589],["v","BV-040",0.4616,0.5231,0.4809,0.5547],["v","NR-041",0.4895,0.6022,0.5007,0.6311],["e","ED-01",0.6123,0.6556,0.6446,0.6889],["v","BV-050",0.5831,0.5508,0.6025,0.5825],["v","NR-051",0.6572,0.6578,0.6683,0.6867],["v","BV-052",0.7003,0.5744,0.7115,0.6033],["t","F.P.TK",0.4598,0.0861,0.5206,0.2139],["v","BV-101",0.4851,0.3675,0.5044,0.3992],["i","LT-201",0.5008,0.1522,0.5149,0.1922],["t","NO.1 W.B.TK (P)",0.5304,0.0861,0.5912,0.2139],["v","BV-102",0.5557,0.3675,0.575,0.3992],["i","LT-202",0.5714,0.1522,0.5855,0.1922],["t","NO.1 W.B.TK (S)",0.601,0.0861,0.6618,0.2139],["v","BV-103",0.6263,0.3675,0.6456,0.3992],["i","LT-203",0.642,0.1522,0.6561,0.1922],["t","NO.2 W.B.TK (P)",0.6716,0.0861,0.7324,0.2139],["v","BV-104",0.6969,0.3675,0.7162,0.3992],["i","LT-204",0.7125,0.1522,0.7267,0.1922],["t","NO.2 W.B.TK (S)",0.7422,0.0861,0.8029,0.2139],["v","BV-105",0.7675,0.3675,0.7868,0.3992],["i","LT-205",0.7831,0.1522,0.7973,0.1922],["t","NO.3 W.B.TK (P)",0.8127,0.0861,0.8735,0.2139],["v","BV-106",0.838,0.3675,0.8574,0.3992],["i","LT-206",0.8537,0.1522,0.8678,0.1922],["t","A.P.TK",0.8833,0.0861,0.9441,0.2139],["v","BV-107",0.9086,0.3675,0.9279,0.3992],["i","LT-207",0.9243,0.1522,0.9384,0.1922],["v","BV-060",0.3326,0.6578,0.3438,0.6867]];
+/* the P&ID sheet (authored as a DXF, rendered to img/pid.png) with the recogniser overlay drawn on top */
+const PIDS={img:new Image(),ok:false,cb:[]};PIDS.img.onload=()=>{PIDS.ok=true;PIDS.cb.forEach(f=>f());};PIDS.img.src='img/pid.png';
+const PIDBAD={'BV-060':1,'AT-402':1};
+function drawPid(g,x,y,w,h,p,c){if(!PIDS.ok)return null;c=c||[0,0,1,1];
+ const a=Math.min(1,p/.12),q=Math.min(1,Math.max(0,(p-.15)/.6)),e=Math.min(1,Math.max(0,(p-.84)/.1)),IW=PIDS.img.naturalWidth,IH=PIDS.img.naturalHeight,cw=c[2]-c[0],chh=c[3]-c[1];
+ g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.globalAlpha=a;g.drawImage(PIDS.img,c[0]*IW,c[1]*IH,cw*IW,chh*IH,x,y,w,h);g.globalAlpha=1;
+ const X=u=>x+(u-c[0])/cw*w,Y=v=>y+(v-c[1])/chh*h,lw=Math.min(3,Math.max(1,w/cw/900));let n=0;
+ for(const it of PIDI){if((it[2]+it[4])/2>q)continue;const bad=PIDBAD[it[1]]&&e>0,ins=it[0]==='i';
+  g.lineWidth=bad?lw*2.2:lw*1.3;g.strokeStyle=bad?'#ff4a3a':ins?'rgba(120,220,255,.95)':'rgba(255,138,76,.95)';
+  g.fillStyle=bad?`rgba(255,74,58,${.22*e})`:ins?'rgba(120,220,255,.08)':'rgba(255,138,76,.1)';
+  const bx=X(it[2]),by=Y(it[3]),bw=X(it[4])-bx,bh=Y(it[5])-by;g.fillRect(bx,by,bw,bh);g.strokeRect(bx,by,bw,bh);
+  if(bad){n++;const r=Math.min(lw*9,h*.1);g.fillStyle='#ff4a3a';g.beginPath();g.arc(bx+bw+r*.4,by-r*.4,r,0,7);g.fill();g.fillStyle='#fff';g.font=`700 ${r*1.3}px "Inter Tight",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(n,bx+bw+r*.4,by-r*.3);}}
+ let pen=null;if(q>0&&q<1){const sx=X(q);g.strokeStyle='rgba(255,138,76,.9)';g.lineWidth=lw*2;g.beginPath();g.moveTo(sx,y);g.lineTo(sx,y+h);g.stroke();
+  const gr=g.createLinearGradient(sx-w*.06,0,sx,0);gr.addColorStop(0,'rgba(255,138,76,0)');gr.addColorStop(1,'rgba(255,138,76,.22)');g.fillStyle=gr;g.fillRect(sx-w*.06,y,w*.06,h);pen=[sx,y+h/2];}
+ g.restore();return pen;}
 /* ballast-piping P&ID of the container ship: recognised (symbols → lines → connectivity) and rule-checked */
 const PID=(()=>{const hull=hullShape(SHIP.L,SHIP.W).getPoints(10).map(v=>[v.x,-v.y]);hull.push(hull[0]);
  const bh=[-7.8,-3.84,.12,4.08,8.04,12],sym=[],lines=[],nodes=[],L=(a,b)=>lines.push([a,b]);
@@ -1838,7 +1952,8 @@ function drawSheet(g,w,h,s,p){const a=Math.min(1,p*10);g.fillStyle=`rgba(10,34,6
  for(let i=0;i*.5<=PL.W;i++){g.strokeStyle=`rgba(150,205,255,${(i%10?.07:.2)*a})`;g.beginPath();g.moveTo(i*.5*s,0);g.lineTo(i*.5*s,h);g.stroke();}
  for(let i=0;i*.5<=PL.H;i++){g.strokeStyle=`rgba(150,205,255,${(i%10?.07:.2)*a})`;g.beginPath();g.moveTo(0,i*.5*s);g.lineTo(w,i*.5*s);g.stroke();}
  g.strokeStyle=`rgba(236,246,255,${.6*a})`;g.lineWidth=4;g.strokeRect(6,6,w-12,h-12);}
-const planTex=liveTex(2048,Math.round(2048*PL.H/PL.W),(g,w,h,p=0)=>{const s=w/PL.W;drawSheet(g,w,h,s,p);drawPlan(g,(lx,lz)=>[(lx+PL.W/2)*s,(lz+PL.H/2)*s],s,p);});
+const planTex=liveTex(2048,Math.round(2048*PL.H/PL.W),(g,w,h,p=0)=>{const s=w/PL.W;drawSheet(g,w,h,s,p);drawPid(g,0,0,w,h,p);});
+PIDS.cb.push(()=>{planDrawn=-1;});
 const plan=new THREE.Mesh(new THREE.PlaneGeometry(PL.W,PL.H),new THREE.MeshBasicMaterial({map:planTex.t,transparent:true,opacity:0,depthTest:false,depthWrite:false,toneMapped:false}));
 plan.geometry.rotateX(-Math.PI/2);plan.geometry.rotateY(Math.PI/2);plan.position.set(SHIP.x,12.4,SHIP.z);plan.scale.setScalar(1.3);plan.renderOrder=20;plan.visible=false;world.add(plan);
 
@@ -1925,7 +2040,7 @@ function vidDrawax(g,w,h,t,dur){g.fillStyle='#0a1d31';g.fillRect(0,0,w,h);vHead(
  const ax=48,aw=w-120-56,s=aw/PL.W,ah=PL.H*s,ay=34+(h-60-ah)/2;
  g.save();g.beginPath();g.rect(40,34,w-160,h-60);g.clip();g.strokeStyle='rgba(150,205,255,.07)';g.lineWidth=1;
  for(let x=40;x<w-120;x+=s*.5){g.beginPath();g.moveTo(x,34);g.lineTo(x,h-26);g.stroke();}for(let y=34;y<h-26;y+=s*.5){g.beginPath();g.moveTo(40,y);g.lineTo(w-120,y);g.stroke();}
- const p=Math.min(1,t/(dur-1.5)),pen=drawPlan(g,(lx,lz)=>[ax+(lx+PL.W/2)*s,ay+(lz+PL.H/2)*s],s,p);
+ const p=Math.min(1,t/(dur-1.5)),pen=drawPid(g,ax,ay,aw,ah,p);
  if(pen){g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=1;g.beginPath();g.moveTo(pen[0],34);g.lineTo(pen[0],h-26);g.moveTo(40,pen[1]);g.lineTo(w-120,pen[1]);g.stroke();}
  g.restore();g.fillStyle='#0f2740';g.fillRect(40,h-26,w-160,26);g.fillStyle='#8aa0aa';g.font='500 12px "Inter Tight",sans-serif';g.textAlign='left';
  const X=pen?((pen[0]-ax)/s-PL.W/2)*4:0,Y=pen?((pen[1]-ay)/s-PL.H/2)*4:0;g.fillText(`X ${X.toFixed(2)}   Y ${Y.toFixed(2)}   ·   ${p<.86?'RECOGNIZING…':'RULE CHECK DONE'}`,50,h-13);}
@@ -2012,11 +2127,11 @@ applyTheme();new MutationObserver(applyTheme).observe(document.documentElement,{
 
 /* ---------------- camera, resize, controls ---------------- */
 const HOME=V(-.34,.62,-1).normalize();
-function homeDist(){const a=stage.clientWidth/stage.clientHeight;return 215*Math.min(2.4,Math.max(1,1.35/a));}
+function homeDist(){const a=stage.clientWidth/stage.clientHeight;return 166*Math.min(2.4,Math.max(1,1.35/a));}
 function homePos(){return HOME.clone().multiplyScalar(homeDist()).add(V(0,3,0));}
 let offK=1;   // 1 = graphic shifted right of the title, 0 = centred (focus mode)
 function applyOffset(){const w=stage.clientWidth,h=stage.clientHeight;
- if(w>=980)camera.setViewOffset(w,h,-w*.17*offK,h*.01*offK,w,h);else camera.setViewOffset(w,h,0,-h*.09*offK,w,h);camera.updateProjectionMatrix();}
+ if(w>=980)camera.setViewOffset(w,h,-w*.165*offK,h*.02*offK,w,h);else camera.setViewOffset(w,h,0,-h*.09*offK,w,h);camera.updateProjectionMatrix();}
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;applyOffset();
  const hd=homeDist();scene.fog.near=hd*1.05;scene.fog.far=hd*5.5;
  lineMats.forEach(m=>m.resolution.set(w,h));
@@ -2029,6 +2144,13 @@ bRot.onclick=()=>{controls.autoRotate=!controls.autoRotate;rotWanted=controls.au
 bNet.onclick=()=>{netOn=!netOn;bNet.setAttribute('aria-pressed',String(netOn));};
 let netOn=true,rotWanted=controls.autoRotate;
 
+/* the wheel zooms while the pointer is over the graphic; at either end of the range the page scrolls as usual */
+let homeZ=1;
+renderer.domElement.addEventListener('wheel',e=>{if(focusKey||flight||facSwap>=0)return;const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;if(r.width>=980&&x<.38)return;
+ const k=Math.exp(Math.sign(e.deltaY)*Math.min(Math.abs(e.deltaY),120)*.0016);
+ if(facOn){const z=Math.min(1.25,Math.max(.5,facZ*k));if(z===facZ)return;facZ=z;e.preventDefault();return;}
+ const z=Math.min(1.2,Math.max(.42,homeZ*k));if(z===homeZ)return;e.preventDefault();
+ const d=camera.position.clone().sub(controls.target);d.multiplyScalar(z/homeZ);camera.position.copy(controls.target).add(d);homeZ=z;},{passive:false});
 /* ---------------- focus flights ---------------- */
 let flight=null,focusKey=null;
 const tanH=Math.tan(THREE.MathUtils.degToRad(19));
@@ -2049,7 +2171,7 @@ function focus(k){const c=CALL[k];focusKey=k;document.body.classList.add('focuse
  const v=views(k);
  setInteractive(true);flyTo(v,()=>{controls.minDistance=.15;});
  $('fBack').focus({preventScroll:true});}
-function exitFocus(){setInteractive(false);focusKey=null;document.body.classList.remove('focused');qaType=0;
+function exitFocus(){setInteractive(false);focusKey=null;homeZ=1;document.body.classList.remove('focused');qaType=0;
  offK=1;applyOffset();
  flyTo([{t:V(0,3,0),p:homePos(),d:2.2}],()=>{controls.autoRotate=rotWanted;});}
 $('fBack').onclick=exitFocus;$('bReset').onclick=exitFocus;
@@ -2109,15 +2231,15 @@ const secs=pLinks.map(a=>document.querySelector(a.getAttribute('href')));
 function onScroll(){const y=scrollY,h=VH();
  const at=py=>darks.some(s=>{const r=s.getBoundingClientRect();return r.top<=py&&r.bottom>py;});
  siteNav.classList.toggle('dk',at(34));siteNav.classList.toggle('sc',y>8);
- let on=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=h*.5)on=i;});pLinks.forEach((a,i)=>a.classList.toggle('on',i===on));
+ let on=-1,best=-1e9;secs.forEach((s,i)=>{const t=s.getBoundingClientRect().top;if(t<=h*.5&&t>best){best=t;on=i;}});pLinks.forEach((a,i)=>a.classList.toggle('on',i===on));
  /* why: halftone → colour */
- const w=$('why').getBoundingClientRect();whyP=clamp01((h-w.top)/(w.height));$('whyBw').style.opacity=String(1-sstep(.08,.3,whyP));
+ const w=$('whySc').getBoundingClientRect();whyP=clamp01((h-w.top)/(w.height));$('whyBw').style.opacity=String(1-sstep(.08,.3,whyP));
 }
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 /* hero slides: dots; choosing one stops the automatic change */
 const sls=[...document.querySelectorAll('.sl')],dts=[...document.querySelectorAll('.dt')];let hs=0,hT=0,hPlay=!reduce;
-const setSlide=i=>{sls[hs].classList.remove('on');hs=i;hT=0;sls[hs].classList.add('on');setFac(i===3);dts.forEach((b,k)=>{b.classList.toggle('on',k===hs);b.setAttribute('aria-current',String(k===hs));});};
-const hDur=()=>hs===3?10:6,hPP=$('hPP');
+const setSlide=i=>{sls[hs].classList.remove('on');hs=i;hT=0;sls[hs].classList.add('on');setFac(i===1);dts.forEach((b,k)=>{b.classList.toggle('on',k===hs);b.setAttribute('aria-current',String(k===hs));});};
+const hDur=()=>hs===1?12:9,hPP=$('hPP');
 function heroStep(dt){if(hPlay&&!focusKey&&!flight){hT+=dt;if(hT>hDur())setSlide((hs+1)%sls.length);}dts[hs].style.setProperty('--p',Math.max(0,Math.min(1,hT/hDur())).toFixed(3));}
 const setPlay=on=>{hPlay=on;hPP.classList.toggle('off',!on);hPP.setAttribute('aria-label',on?'자동 넘김 멈춤':'자동 넘김 재생');};
 hPP.onclick=()=>setPlay(!hPlay);dts.forEach((b,i)=>b.onclick=()=>setSlide(i));setSlide(0);setPlay(hPlay);
@@ -2163,7 +2285,7 @@ function scene(id,build,draw){
  function size(){const dpr=Math.min(devicePixelRatio||1,2),w=f.clientWidth,h=f.clientHeight;if(!w||!h)return;c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);Object.assign(S,{w,h,dpr});
   const r=wmEl.getBoundingClientRect(),fr=f.getBoundingClientRect();S.wx=r.left-fr.left;S.wy=r.top-fr.top;S.ww=r.width;S.wh=r.height;
   /* one line on wide screens, two on narrow ones; boxes are per word */
-  const q=document.createElement('canvas').getContext('2d'),lines=S.lines=w>760?['Making AI, Empowering People']:['Making AI,','Empowering People'],n=lines.length,mw=()=>Math.max(...lines.map(t=>q.measureText(t).width));
+  const q=document.createElement('canvas').getContext('2d'),lines=S.lines=['SURROMIND'],n=lines.length,mw=()=>Math.max(...lines.map(t=>q.measureText(t).width));
   let fs=S.wh/(.96+(n-1)*1.1);q.font=`600 ${fs}px ${F}`;fs*=Math.min(1,S.ww*.99/mw());q.font=`600 ${fs}px ${F}`;
   S.fs=fs;S.lh=fs*1.1;S.by=S.wy+(S.wh-(.96*fs+(n-1)*S.lh))/2+fs*.73;S.tw=mw();S.boxes=[];
   lines.forEach((t,i)=>{let at=0;for(const wd of t.split(' ')){const k=t.indexOf(wd,at);at=k+wd.length;S.boxes.push([S.wx+q.measureText(t.slice(0,k)).width,S.wx+q.measureText(t.slice(0,at)).width,S.by+i*S.lh-fs*.76,S.by+i*S.lh+fs*.25]);}});
@@ -2172,8 +2294,6 @@ function scene(id,build,draw){
   g.setTransform(S.dpr,0,0,S.dpr,0,0);g.clearRect(0,0,S.w,S.h);draw(g,S);}
  const loop=now=>{frame(now);raf=vis&&!reduce?requestAnimationFrame(loop):0;};
  new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis&&!raf&&!reduce)raf=requestAnimationFrame(loop);}).observe(f);
- f.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=f.getBoundingClientRect();S.tx=e.clientX-r.left;S.ty=e.clientY-r.top;S.inside=true;});
- f.addEventListener('pointerleave',()=>{S.inside=false;});
  new ResizeObserver(size).observe(f);(document.fonts&&document.fonts.ready||Promise.resolve()).then(size);
 }
 
@@ -2207,9 +2327,9 @@ function makeGeo(S,seed,L){const w=S.w,h=S.h,dpr=S.dpr,c=document.createElement(
 scene('contact',S=>{const p=S.p=Math.max(2,Math.min(6,S.fs/34)),m=S.mask(p,2);S.cols=[];
  for(let i=0;i<m.nx;i++){const runs=[];let a=-1;for(let j=0;j<=m.ny;j++){const on=m.at(i,j)>.5;if(on&&a<0)a=j;if(!on&&a>=0){runs.push([m.y0+a*2,m.y0+j*2]);a=-1;}}if(runs.length)S.cols.push([i*p,runs]);}
  S.geo=makeGeo(S,77,{rings:[[.84,.36,.4,.085],[.08,.92,.18,.1]],hexes:[[.3,.6,.28,.2,.1],[.95,.86,.11,.6,.13]],waves:.66});
-},(g,S)=>{const {w,h,p}=S,auto=S.wx-S.tw*.08+((S.t/9)%1)*S.tw*1.3,xs=auto+(S.mx-auto)*S.hov,hz=0,L=S.tw*.3;
+},(g,S)=>{const {w,h,p}=S,auto=S.wx-S.tw*.08+((S.t/9)%1)*S.tw*1.3,xs=auto,L=S.tw*.3,y0=S.wy-S.wh*.12,y1=S.wy+S.wh*1.12;
  /* the shapes of the main page; the stretch the beam has just passed is lit */
- g.drawImage(S.geo,0,0,w,h);g.save();g.beginPath();g.rect(xs-L,0,L,h);g.clip();g.globalCompositeOperation='lighter';for(let k=0;k<2;k++){g.globalAlpha=k?.5:1;g.drawImage(S.geo,0,0,w,h);}g.restore();
+ g.drawImage(S.geo,0,0,w,h);g.save();g.beginPath();g.rect(xs-L,y0,L,y1-y0);g.clip();g.globalCompositeOperation='lighter';for(let k=0;k<2;k++){g.globalAlpha=k?.5:1;g.drawImage(S.geo,0,0,w,h);}g.restore();
  /* the letters */
  const base=Math.max(1.3,p*.5);for(const [x,runs] of S.cols){const d=xs-x,f=d>=0?Math.exp(-d/L):Math.exp(d/(p*2.5)),wd=base+(p+.4-base)*f;g.fillStyle=`rgba(255,255,255,${(.74+.26*f).toFixed(3)})`;
   for(const [a,b] of runs)g.fillRect(x+(p-wd)/2,a,wd,b-a);}
@@ -2218,8 +2338,8 @@ scene('contact',S=>{const p=S.p=Math.max(2,Math.min(6,S.fs/34)),m=S.mask(p,2);S.
   g.strokeStyle=g.fillStyle=`rgba(255,106,31,${a.toFixed(3)})`;g.beginPath();g.moveTo(x0,y0+e);g.lineTo(x0,y0);g.lineTo(x0+e,y0);g.moveTo(x1-e,y0);g.lineTo(x1,y0);g.lineTo(x1,y0+e);g.moveTo(x1,y1-e);g.lineTo(x1,y1);g.lineTo(x1-e,y1);g.moveTo(x0+e,y1);g.lineTo(x0,y1);g.lineTo(x0,y1-e);g.stroke();
   if(S.fs>60){g.fillRect(x0,y0-12,6,6);g.fillText('OK',x0+10,y0-4);}}
  /* the beam */
- {const gr=g.createLinearGradient(xs-L*.6,0,xs,0);gr.addColorStop(0,'rgba(254,96,20,0)');gr.addColorStop(1,'rgba(254,96,20,.13)');g.fillStyle=gr;g.fillRect(xs-L*.6,0,L*.6,h);
-  const gv=g.createLinearGradient(0,0,0,h);gv.addColorStop(0,'rgba(255,122,61,0)');gv.addColorStop(.45,'rgba(255,122,61,.5)');gv.addColorStop(.7,'rgba(255,122,61,1)');gv.addColorStop(1,'rgba(255,122,61,.85)');g.fillStyle=gv;g.fillRect(xs-.8,0,1.6,h);}
+ {const gr=g.createLinearGradient(xs-L*.6,0,xs,0);gr.addColorStop(0,'rgba(254,96,20,0)');gr.addColorStop(1,'rgba(254,96,20,.13)');g.fillStyle=gr;g.fillRect(xs-L*.6,y0,L*.6,y1-y0);
+  const gv=g.createLinearGradient(0,y0,0,y1);gv.addColorStop(0,'rgba(255,122,61,0)');gv.addColorStop(.18,'rgba(255,122,61,1)');gv.addColorStop(.82,'rgba(255,122,61,1)');gv.addColorStop(1,'rgba(255,122,61,0)');g.fillStyle=gv;g.fillRect(xs-.8,y0,1.6,y1-y0);}
 });
 
 })();
@@ -2276,7 +2396,7 @@ const sec=$('products'),L=$('aL'),items=[],DUR=6000;
  const go=i=>{if(pinMq.matches){const top=sec.getBoundingClientRect().top+scrollY-68;scrollTo({top:top+(i+.5)/PD.length*span(),behavior:'smooth'});}else{auto=false;sel(i);}};
  const onProd=()=>{if(!pinMq.matches)return;const q=clamp01((68-sec.getBoundingClientRect().top)/Math.max(1,span()))*PD.length,i=Math.min(PD.length-1,Math.floor(q));if(i!==cur)sel(i);items[i].querySelector('.pb').style.transform=`scaleX(${clamp01(q-i)})`;$('pGeo').style.setProperty('--pq',(q/PD.length).toFixed(4));};
  addEventListener('scroll',onProd,{passive:true});addEventListener('resize',onProd);
- const sel=i=>{cur=i;t0=performance.now();items.forEach((li,k)=>{const on=k===i;li.classList.toggle('on',on);li.firstChild.setAttribute('aria-expanded',String(on));li.querySelector('.pb').style.transform='scaleX(0)';uis[k].classList.toggle('on',on);uis[k].setAttribute('aria-hidden',String(!on));});$('pDesc').textContent=PD[i][1];};
+ const sel=i=>{const prev=cur;cur=i;t0=performance.now();if(i!==prev){const ps=$('pstage');$('pscale').style.setProperty('--dir',i>prev?1:-1);ps.classList.remove('sw');void ps.offsetWidth;ps.classList.add('sw');}items.forEach((li,k)=>{const on=k===i;uis[k].classList.toggle('was',k===prev&&!on);li.classList.toggle('on',on);li.firstChild.setAttribute('aria-expanded',String(on));li.querySelector('.pb').style.transform='scaleX(0)';uis[k].classList.toggle('on',on);uis[k].setAttribute('aria-hidden',String(!on));});$('pDesc').textContent=PD[i][1];};
  PD.forEach((p,i)=>{const li=mk('li'),b=mk('button');b.type='button';b.id='pt'+i;b.setAttribute('aria-controls','ax'+i);
   const pl=mk('i','','+');pl.setAttribute('aria-hidden','true');b.append(mk('em','',String(i+1).padStart(2,'0')),mk('strong','',p[2]),pl,mk('span','pb'));
   const x=mk('div','ax'),inn=mk('div'),ch=mk('ul','chips');x.id='ax'+i;x.setAttribute('role','region');x.setAttribute('aria-labelledby','pt'+i);p[4].forEach(t=>ch.append(mk('li','',t)));inn.append(mk('p','',p[3]),ch);x.append(inn);
@@ -2286,7 +2406,17 @@ const sec=$('products'),L=$('aL'),items=[],DUR=6000;
  new IntersectionObserver(e=>{vis=e[0].isIntersecting;t0=performance.now();}).observe(sec);
  sec.addEventListener('pointerenter',()=>hold=true);sec.addEventListener('pointerleave',()=>{hold=false;t0=performance.now();});sec.addEventListener('focusin',()=>hold=true);sec.addEventListener('focusout',()=>{hold=false;t0=performance.now();});
  (function tick(now){if(auto&&vis&&!hold&&!document.hidden&&!pinMq.matches){const q=(now-t0)/DUR;items[cur].querySelector('.pb').style.transform=`scaleX(${Math.min(1,q)})`;if(q>=1)sel((cur+1)%PD.length);}requestAnimationFrame(tick);})(performance.now());
- $('pGo').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:reduce?'auto':'smooth'});setTimeout(()=>focus(PD[cur][0]),reduce?0:650);});
+ /* the button opens a popup that plays the explainer of the product that is open in the list */
+ {const vm=$('vm'),vg=$('vmC').getContext('2d');let vt=0,vp=true,vk=null,vl=0,vr=0,last=null;
+  const frame=now=>{if(!vk)return;const v=VIDS[vk],dt=Math.min(.1,(now-vl)/1000);vl=now;if(vp)vt+=dt;const tt=vt%v.dur;vg.setTransform(2,0,0,2,0,0);v.draw(vg,640,360,tt,v.dur);
+   $('vmG').style.width=(tt/v.dur*100).toFixed(1)+'%';$('vmTm').textContent=`${fmt(tt)} / ${fmt(v.dur)}`;vr=requestAnimationFrame(frame);};
+  const close=()=>{if(!vk)return;vk=null;cancelAnimationFrame(vr);vm.hidden=true;document.documentElement.style.overflow='';if(last)last.focus();};
+  const open=i=>{last=document.activeElement;vk=PD[i][0];vt=0;vp=true;$('vmP').classList.remove('pa');$('vmP').setAttribute('aria-label','일시정지');
+   $('vmN').textContent=`${String(i+1).padStart(2,'0')} / ${String(PD.length).padStart(2,'0')}`;$('vmT').textContent=PD[i][2];$('vmD').textContent=PD[i][1];
+   vm.hidden=false;document.documentElement.style.overflow='hidden';vl=performance.now();vr=requestAnimationFrame(frame);vm.querySelector('.vmx').focus();};
+  $('pGo').addEventListener('click',()=>open(cur));
+  vm.querySelectorAll('[data-vmx]').forEach(e=>e.addEventListener('click',close));addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+  $('vmP').addEventListener('click',()=>{vp=!vp;$('vmP').classList.toggle('pa',!vp);$('vmP').setAttribute('aria-label',vp?'일시정지':'재생');});}
  const fit=()=>{$('pscale').style.transform=`scale(${$('pstage').clientWidth/845})`;};
  addEventListener('resize',fit);fit();onProd();
  /* case cards lean toward the pointer, with a soft light that follows it */
@@ -2295,6 +2425,7 @@ const sec=$('products'),L=$('aL'),items=[],DUR=6000;
    c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!canTilt.matches)return;const r=c.parentNode.getBoundingClientRect(),x=clamp01((e.clientX-r.left)/r.width),y=clamp01((e.clientY-r.top)/r.height);
     c.style.setProperty('--tilt-x',`${(.5-y)*8}deg`);c.style.setProperty('--tilt-y',`${(x-.5)*10}deg`);c.style.setProperty('--glare-x',`${x*100}%`);c.style.setProperty('--glare-y',`${y*100}%`);});
    c.addEventListener('pointerleave',()=>{c.style.removeProperty('--tilt-x');c.style.removeProperty('--tilt-y');});});}
+ PIDS.cb.push(()=>draw());
  const draw=()=>{
   {const c=$('uiWafer'),g=c.getContext('2d');g.clearRect(0,0,420,420);const fails=waferMap(g,210,210,200,1187,1,.03);g.strokeStyle='#fe5000';g.lineWidth=3;for(const[x,y]of fails)g.strokeRect(x-16,y-16,32,32);}
   {const c=$('uiVib'),g=c.getContext('2d'),W=c.width,H=c.height;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.strokeStyle='#eef0f2';for(let y=20;y<H;y+=40){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
@@ -2303,10 +2434,14 @@ const sec=$('products'),L=$('aL'),items=[],DUR=6000;
    g.fillStyle='#c4321f';g.font='600 18px "Noto Sans KR"';for(let x=270;x<W;x+=340)g.fillText('이상',x,26);}
   {const c=$('uiSpec'),g=c.getContext('2d'),W=c.width,H=c.height;g.fillStyle='#fff';g.fillRect(0,0,W,H);const fx=mcmSpec(g,0,10,W,H-10,31,true,48);
    g.fillStyle='#c4321f';g.font='600 16px "Noto Sans KR"';g.textAlign='center';g.fillText('판정 기여 주파수',fx,16);g.textAlign='left';}
-  {const c=$('uiPlan'),g=c.getContext('2d'),W=c.width,H=c.height,s=W/PL.W;g.fillStyle='#0a1d31';g.fillRect(0,0,W,H);g.strokeStyle='rgba(150,205,255,.08)';g.lineWidth=1;
-   for(let x=0;x<W;x+=s*.5){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}for(let y=0;y<H;y+=s*.5){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
-   const oy=(H-PL.H*s)/2;drawPlan(g,(lx,lz)=>[(lx+PL.W/2)*s,oy+(lz+PL.H/2)*s],s,1);
-}
+  {const c=$('uiPlan'),g=c.getContext('2d'),W=c.width,H=c.height;g.fillStyle='#081726';g.fillRect(0,0,W,H);g.strokeStyle='rgba(150,205,255,.06)';g.lineWidth=1;
+   for(let x=0;x<W;x+=30){g.beginPath();g.moveTo(x,0);g.lineTo(x,H);g.stroke();}for(let y=0;y<H;y+=30){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+   drawPid(g,0,0,W,H,1);
+   /* magnifier over the first rule violation */
+   const lx=W*.028,ly=H*.06,lw=W*.3,lh=H*.235,du=.09,dv=du*(W/H)*(lh/lw),cu=.338,cv=.672,cr=[cu-du/2,cv-dv/2,cu+du/2,cv+dv/2];
+   g.strokeStyle='rgba(255,138,76,.75)';g.lineWidth=2;g.setLineDash([8,6]);g.strokeRect(cr[0]*W,cr[1]*H,du*W,dv*H);g.beginPath();g.moveTo(lx+lw*.6,ly+lh);g.lineTo(cr[0]*W+du*W/2,cr[1]*H);g.stroke();g.setLineDash([]);
+   g.fillStyle='#0c2136';g.fillRect(lx,ly,lw,lh);drawPid(g,lx,ly,lw,lh,1,cr);g.strokeStyle='#ff8a4c';g.lineWidth=3;g.strokeRect(lx,ly,lw,lh);
+   g.fillStyle='#ff8a4c';g.fillRect(lx,ly-26,196,26);g.fillStyle='#081726';g.font='700 15px "Inter Tight",sans-serif';g.textBaseline='middle';g.fillText('ZOOM ×3.3 · BV-060',lx+9,ly-12);}
   {const c=$('uiOpt'),g=c.getContext('2d'),W=c.width,H=c.height;g.fillStyle='#fff';g.fillRect(0,0,W,H);g.strokeStyle='#eef0f2';for(let y=30;y<H;y+=45){g.beginPath();g.moveTo(40,y);g.lineTo(W,y);g.stroke();}
    const Y=v=>H-20-(v-50)/50*(H-40);g.setLineDash([8,6]);g.strokeStyle='#2bbf6a';g.lineWidth=2;g.beginPath();g.moveTo(40,Y(98));g.lineTo(W,Y(98));g.stroke();g.setLineDash([]);
    const line=(f,col,w)=>{g.strokeStyle=col;g.lineWidth=w;g.beginPath();for(let i=0;i<=100;i++){const x=40+i/100*(W-50),y=Y(f(i/100));i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();};
@@ -2333,13 +2468,12 @@ const sec=$('products'),L=$('aL'),items=[],DUR=6000;
  ['보도자료','newsroom/press-release',[['2026. 12. 17.','써로마인드·티맥스소프트, AI 비즈니스 확대 위한 전략적 협력 MOU 체결','AIOps 개발과 방산혁신과제 수주 성과를 바탕으로 협력을 넓히고, 금융·국방·공공·제조 등 주요 산업과 해외시장을 함께 공략합니다.',9],['2026. 12. 14.',"써로마인드, '스마트제조기술 전문기업' 최종 선정",'',8],['2026. 12. 03.',"써로마인드, 산업부 'M.AX 얼라이언스' 팩토리·로봇·방산 3개 분과 동시 합류",'',7],['2026. 10. 20.','AI Agent 차량 예측 정비 개발 착수','',6]]],
  ['인사이트 / 블로그','contents/insight',[['2026. 12. 06.','제조 AI 도입 사례: 화장품 배합공정의 품질과 생산성은 어떻게 달라지나?','화장품 제조기업의 제조 AI 구축 사례를 통해 배합공정의 품질 예측, 최적 운전조건 추천 방식과 재작업 감소, 생산성 향상 효과를 확인하세요.',52],['2026. 12. 02.','2027 스마트공장 지원비율, 지역별 자부담 지도','',51],['2026. 11. 26.','제조DX멘토단이란? 쉽게 정리해드립니다','',50],['2026. 11. 24.','2027 스마트공장 구축지원사업: 2026년과 달라진 점 5가지','',49]]],
  ['공지사항','newsroom/notice',[['2026. 09. 10.','신주발행공고','기명식 상환전환우선주식 신주 발행에 관한 공고입니다.',7],['2026. 08. 29.','SURROMIND 공식 홈페이지를 리뉴얼했습니다.','',6]]]];
- const btns=[...document.querySelectorAll('.nt button')],show=k=>{const[c,p,it]=NEWS[k],f=it[0];$('nAll').href=B+p;$('nF').href=`${B}${p}/${f[3]}`;$('nFc').textContent=c;$('nFt').textContent=f[1];$('nFx').textContent=f[2];$('nFd').textContent=f[0];
-  const L=$('nL');L.textContent='';it.slice(1).forEach(x=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),t=document.createElement('time'),i=document.createElement('i');a.href=`${B}${p}/${x[3]}`;a.target='_blank';a.rel='noopener';const em=document.createElement('em');em.textContent=String(L.children.length+2).padStart(2,'0');b.textContent=x[1];t.textContent=x[0];i.textContent='↗';a.append(em,b,i,t);li.append(a);L.append(li);});};
- const mark=i=>btns.forEach((b,k)=>{const s=k===i;b.classList.toggle('on',s);b.setAttribute('aria-selected',String(s));b.tabIndex=s?0:-1;});
- btns.forEach((b,i)=>{b.onclick=()=>{mark(i);show(i);};b.onkeydown=e=>{const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=(i+d+btns.length)%btns.length;mark(n);show(n);btns[n].focus();e.preventDefault();}};});show(0);}
+  const all=NEWS.flatMap(([c,p,it])=>it.map(x=>({c,p,d:x[0],t:x[1],x:x[2],id:x[3]}))).sort((a,b)=>b.d.localeCompare(a.d)),f=all.find(o=>o.x)||all[0];
+  $('nF').href=`${B}${f.p}/${f.id}`;$('nFc').textContent=f.c;$('nFt').textContent=f.t;$('nFx').textContent=f.x;$('nFd').textContent=f.d;
+  const L=$('nL');all.filter(o=>o!==f).slice(0,4).forEach(o=>{const li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),t=document.createElement('time'),i=document.createElement('i'),em=document.createElement('em');a.href=`${B}${o.p}/${o.id}`;a.target='_blank';a.rel='noopener';em.textContent=String(L.children.length+2).padStart(2,'0');b.textContent=o.t;t.textContent=o.c+' · '+o.d;i.textContent='↗';a.append(em,b,i,t);li.append(a);L.append(li);});}
 /* reveal-on-scroll */
 if(!reduce){
- const revEls=[...document.querySelectorAll('.cw,.pp,.nt,.nf,.nl')];
+ const revEls=[...document.querySelectorAll('.cw,.pp,.nf,.nl')];
  revEls.forEach(el=>el.classList.add('rv'));
  const revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target);}}),{rootMargin:'0px 0px -10% 0px'});
  revEls.forEach(el=>revObs.observe(el));
@@ -2353,7 +2487,7 @@ function siteLoop(now){const dt=Math.max(0,Math.min(.05,(now-sLast)/1000));sLast
 requestAnimationFrame(siteLoop);onScroll();
 
 /* ---------------- smart factory set for the fourth hero slide ---------------- */
-var facWant=false,facOn=false,facSwap=-1,facDir=1;const facTg=V(),FA0=-.3;
+var facWant=false,facOn=false,facSwap=-1,facDir=1,facZ=1;const facTg=V(),FA0=-.3;
 const FS=2.6,fac=new THREE.Group();fac.scale.setScalar(FS);fac.position.set(0,3,0);fac.visible=false;scene.add(fac);
 {
 const proc=new THREE.Group(),real=new THREE.Group(),dash=new THREE.Group();real.visible=false;fac.add(proc,real,dash);
@@ -2507,7 +2641,14 @@ const tag=(par,t1,t2,x,y,z,ay,big)=>{const W=big?640:560,H=big?176:128,c=documen
  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=ANISO;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,toneMapped:false})),k=big?8.4:5.9;s.scale.set(k,k*H/W,1);s.position.set(x,y,z);s.renderOrder=7;par.add(s);
  if(ay!==undefined){const l=new THREE.BufferGeometry().setFromPoints([V(x,y-k*H/W/2,z),V(x,ay,z)]);par.add(new THREE.Line(l,new THREE.LineBasicMaterial({color:0xfe5000,transparent:true,opacity:.8})));
   const a=pointCloud(1,tNode),A=a.geometry.attributes;A.position.setXYZ(0,x,ay,z);A.aColor.setXYZ(0,ACC.r,ACC.g,ACC.b);A.aSize.setX(0,3);A.aAlpha.setX(0,1);a.renderOrder=6;par.add(a);}return s;};
-const mkTags=()=>{tag(dash,'AI 솔루션 구축','우리 공장에 맞춘 설비와 AI',3.5,11.8,-4.2,undefined,true);tag(proc,'설비 데이터 수집','가동률 · 온도 · 진동',-8.4,6,-.6,3.9);tag(proc,'기존 설비에 AI 추가','카메라 · 센서만 더해서',7.6,3.9,-.4,2.6);tag(proc,'비전 검사','양품 · 불량 자동 판정',10.4,5.6,4.2,3.5);tag(real,'설비 데이터 수집','가동률 · 온도 · 진동',-7.4,8.9,-2.6,5.4);tag(real,'기존 설비에 AI 추가','카메라 · 센서만 더해서',10.4,8.3,1,3.7);tag(real,'비전 검사','양품 · 불량 자동 판정',-1.2,6.9,7.7,5.6);};
+/* solid letters: the same glyphs stacked front to back, standing on the screen frame */
+const sign3d=txt=>{const W=1400,H=300,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.font='800 210px "Noto Sans KR","Inter Tight",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(txt,W/2,H/2+8);
+ const t=new THREE.CanvasTexture(c);t.anisotropy=ANISO;const w=12.6,h=w*H/W,geo=new THREE.PlaneGeometry(w,h),grp=new THREE.Group(),N=12,dz=.028;
+ for(let i=0;i<N;i++){const f=i===N-1,k=i/(N-1),col=f?new THREE.Color(0xff5a0a):new THREE.Color(0xa83400).lerp(new THREE.Color(0xc23e00),k);
+  const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({map:t,color:col,alphaTest:.5,side:THREE.DoubleSide,toneMapped:false}));m.position.z=i*dz;grp.add(m);}
+ grp.position.set(3.5,9.1+h/2-.28,-4.2-N*dz/2);dash.add(grp);
+ mk(BX(13,.14,.8),MAT.bezel,dash,3.5,9.17,-4.2);return grp;};
+const mkTags=()=>{sign3d('스마트 팩토리');tag(proc,'설비 데이터 수집','가동률 · 온도 · 진동',-8.4,6,-.6,3.9);tag(proc,'기존 설비에 AI 추가','카메라 · 센서만 더해서',7.6,3.9,-.4,2.6);tag(proc,'비전 검사','양품 · 불량 자동 판정',10.4,5.6,4.2,3.5);tag(real,'설비 데이터 수집','가동률 · 온도 · 진동',-7.4,8.9,-2.6,5.4);tag(real,'기존 설비에 AI 추가','카메라 · 센서만 더해서',10.4,8.3,1,3.7);tag(real,'비전 검사','양품 · 불량 자동 판정',-1.2,6.9,7.7,5.6);};
 document.fonts.ready.then(mkTags);
 const PER=4.4,REL=2.8,VB=.78,lerp=(a,b,k)=>a+(b-a)*k;let passN=1218,lastDraw=-1;
 anim.push(t=>{if(!fac.visible)return;const u=t%PER;
@@ -2519,7 +2660,7 @@ anim.push(t=>{if(!fac.visible)return;const u=t%PER;
  [...pulses,...pulses2].forEach((q,i)=>{const tot=q.L[q.L.length-1],d=((t*2.2+i*1.7)%(tot+2));q.m.visible=d<tot;if(d>=tot)return;let k=1;while(q.L[k]<d)k++;q.m.position.lerpVectors(q.P[k-1],q.P[k],(d-q.L[k-1])/(q.L[k]-q.L[k-1]));});
  if(t-lastDraw>.2){lastDraw=t;passN=1218+Math.floor(t/PER);scr.draw(t,passN);}
   const wide=stage.clientWidth>=980,rl=real.visible,tg=facTg.set((rl?.2:.6)*FS,3+(rl?4.9:2.9)*FS,(rl?-.6:-.2)*FS),D=fitDist(wide?(rl?15.4:14.6)*FS/.62:(rl?16:15.5)*FS,(rl?10.6:8.6)*FS);if(!wide)tg.y+=D*.115;
- controls.target.copy(tg);controls.minDistance=controls.maxDistance=D;
+ controls.target.copy(tg);controls.minDistance=controls.maxDistance=D*facZ;
  /* the set swings left and right through half a turn, easing at each end; dragging stays inside the same range */
  if(controls.autoRotate){const az=controls.getAzimuthalAngle(),u=(az-FA0)/(Math.PI/2);if(u>.985)facDir=-1;else if(u<-.985)facDir=1;controls.autoRotateSpeed=-facDir*(.35+1.5*Math.cos(Math.max(-1,Math.min(1,u))*Math.PI/2));}});
 }
@@ -2528,8 +2669,8 @@ renderer.domElement.style.transition='opacity .45s';
 function setFac(on){on=!!on;if(on===!!facWant)return;facWant=on;renderer.domElement.style.opacity=0;facSwap=performance.now()+460;$('top').classList.toggle('f4',on);}
 anim.push(()=>{if(facSwap<0||performance.now()<facSwap)return;facSwap=-1;
  if(facWant!==facOn){facOn=facWant;fac.visible=facOn;world.visible=sets.visible=!facOn;
-  if(facOn){const a=FA0-.5,el=.27,D=140;facDir=1;controls.minAzimuthAngle=FA0-Math.PI/2;controls.maxAzimuthAngle=FA0+Math.PI/2;facTg.set(.6*FS,3+2.9*FS,-.2*FS);camera.position.set(facTg.x+Math.sin(a)*Math.cos(el)*D,facTg.y+Math.sin(el)*D,facTg.z+Math.cos(a)*Math.cos(el)*D);controls.enabled=true;controls.enableRotate=!coarse;controls.minPolarAngle=1.05;controls.maxPolarAngle=1.42;controls.autoRotate=!reduce;controls.autoRotateSpeed=1.1;}
-  else{controls.minAzimuthAngle=-Infinity;controls.maxAzimuthAngle=Infinity;controls.minDistance=.15;controls.maxDistance=520;controls.minPolarAngle=0;controls.maxPolarAngle=1.52;controls.autoRotateSpeed=.45;if(coarse)controls.enableRotate=false;camera.position.copy(homePos());controls.target.set(0,3,0);controls.enabled=true;controls.autoRotate=rotWanted;controls.update();}}
+  if(facOn){const a=FA0-.5,el=.27,D=140;facDir=1;facZ=1;controls.minAzimuthAngle=FA0-Math.PI/2;controls.maxAzimuthAngle=FA0+Math.PI/2;facTg.set(.6*FS,3+2.9*FS,-.2*FS);camera.position.set(facTg.x+Math.sin(a)*Math.cos(el)*D,facTg.y+Math.sin(el)*D,facTg.z+Math.cos(a)*Math.cos(el)*D);controls.enabled=true;controls.enableRotate=!coarse;controls.minPolarAngle=1.05;controls.maxPolarAngle=1.42;controls.autoRotate=!reduce;controls.autoRotateSpeed=1.1;}
+  else{controls.minAzimuthAngle=-Infinity;controls.maxAzimuthAngle=Infinity;controls.minDistance=.15;controls.maxDistance=520;homeZ=1;controls.minPolarAngle=0;controls.maxPolarAngle=1.52;controls.autoRotateSpeed=.45;if(coarse)controls.enableRotate=false;camera.position.copy(homePos());controls.target.set(0,3,0);controls.enabled=true;controls.autoRotate=rotWanted;controls.update();}}
  renderer.domElement.style.opacity=1;});
 /* ---------------- loop ---------------- */
 const clock=new THREE.Clock();let T=0,first=true;
