@@ -761,6 +761,11 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
 .czg{position:absolute;right:clamp(16px,1.6vw,24px);top:clamp(16px,1.6vw,24px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);font-size:20px;transition:background .25s,border-color .25s}
 .cza:hover .czg{background:var(--acc);border-color:var(--acc)}
 #focus li{font-size:13px}
+.cza{transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(var(--lift,0px));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.cza::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(600px circle at var(--glare-x,50%) var(--glare-y,50%),rgba(255,255,255,.3),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.cza:hover{--lift:-8px;box-shadow:0 0 0 1px rgba(254,80,0,.28),0 40px 70px -30px rgba(254,80,0,.45)}
+.cza:hover::after{opacity:1}
+@media(prefers-reduced-motion:reduce){.cza{transform:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -2523,7 +2528,7 @@ const sec=$('products'),L=$('aL'),items=[];
  onProd();
  /* case cards lean toward the pointer, with a soft light that follows it */
  {const canTilt=matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
-  document.querySelectorAll('.c4').forEach(c=>{
+  document.querySelectorAll('.c4,.cza').forEach(c=>{
    c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!canTilt.matches)return;const r=c.parentNode.getBoundingClientRect(),x=clamp01((e.clientX-r.left)/r.width),y=clamp01((e.clientY-r.top)/r.height);
     c.style.setProperty('--tilt-x',`${(.5-y)*8}deg`);c.style.setProperty('--tilt-y',`${(x-.5)*10}deg`);c.style.setProperty('--glare-x',`${x*100}%`);c.style.setProperty('--glare-y',`${y*100}%`);});
    c.addEventListener('pointerleave',()=>{c.style.removeProperty('--tilt-x');c.style.removeProperty('--tilt-y');});});}
