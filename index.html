@@ -744,6 +744,23 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
 .nf i{padding:14px 20px}
 .fzi button{padding:0 28px}
 @media(max-width:900px){.fzi button{padding:0 20px}}
+
+/* case cards: the photo fills the card and the words sit on it */
+.cza{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-height:clamp(420px,36vw,560px);border-radius:22px;overflow:hidden;color:#fff;text-decoration:none;padding:clamp(20px,2vw,30px);isolation:isolate;box-shadow:0 30px 70px -40px rgba(80,40,10,.5)}
+.cza img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.cza::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(8,11,14,.05) 20%,rgba(8,11,14,.55) 55%,rgba(8,11,14,.92))}
+.cza:hover img{transform:scale(1.06)}
+.cza:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.czk{margin:0 0 10px;font:700 clamp(15px,1.05vw,19px)/1 "Inter Tight",sans-serif;color:#ff9a66}
+.cza h3{margin:0 0 clamp(16px,1.6vw,24px);font:600 clamp(20px,1.5vw,25px)/1.42 "Noto Sans KR",sans-serif;letter-spacing:-.02em;word-break:keep-all}
+.cza dl{display:grid;grid-template-columns:1fr 1fr;margin:0;border-top:1px solid rgba(255,255,255,.28)}
+.cza dl div{padding:clamp(14px,1.3vw,20px) 0 0}
+.cza dl div+div{padding-left:clamp(14px,1.4vw,22px);border-left:1px solid rgba(255,255,255,.28)}
+.cza dt{font:700 clamp(28px,2.6vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.cza dd{margin:8px 0 0;font-size:clamp(15px,1vw,17px);font-weight:500;color:rgba(255,255,255,.82);line-height:1.4;word-break:keep-all}
+.czg{position:absolute;right:clamp(16px,1.6vw,24px);top:clamp(16px,1.6vw,24px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.5);font-size:20px;transition:background .25s,border-color .25s}
+.cza:hover .czg{background:var(--acc);border-color:var(--acc)}
+#focus li{font-size:13px}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -818,9 +835,9 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
  <div class="w">
   <div class="sh"><div><p class="pk">도입 사례</p><h2 class="sx">현장에서 검증한 결과</h2><p class="lead2">고객사 현장에 적용해 확인한 지표입니다.</p></div><a class="wb" href="https://surromind.ai/contents/insight" target="_blank" rel="noopener">사례 전체 보기 ↗</a></div>
   <div class="cs">
-   <div class="cw"><a class="c4" href="https://surromind.ai/contents/insight/19" target="_blank" rel="noopener"><div class="ph"><img src="img/t0.jpg" alt="클린룸의 검사 현미경과 방진복을 입은 작업자" loading="lazy"><div class="bd"><div><b>98.5%</b><span>판정 정확도</span></div><div><b>310%</b><span>육안 검사 대비 처리량 향상</span></div></div></div><small>SURRO Inspection</small><h3>반도체 패키징 초정밀 부품 검사</h3><i>사례 읽기 ↗</i></a></div>
-   <div class="cw"><a class="c4" href="https://surromind.ai/contents/insight/21" target="_blank" rel="noopener"><div class="ph"><img src="img/t9.jpg" alt="연료 분사 장치가 보이는 자동차 엔진" loading="lazy"><div class="bd"><div><b>96%</b><span>진단 정확도</span></div><div><b>28%p</b><span>기존 대비 정확도 향상</span></div></div></div><small>SURRO MCM</small><h3>자동차 엔진 소음 진단</h3><i>사례 읽기 ↗</i></a></div>
-   <div class="cw"><a class="c4" href="https://surromind.ai/contents/insight/52" target="_blank" rel="noopener"><div class="ph"><img src="img/t2.jpg" alt="클린룸에 놓인 스테인리스 교반 탱크 두 기" loading="lazy"><div class="bd"><div><b>60%</b><span>월 재작업 건수 감소</span></div><div><b>40%</b><span>월 생산량 증가</span></div></div></div><small>SURRO Optima</small><h3>화장품 배합 공정 품질 예측</h3><i>사례 읽기 ↗</i></a></div>
+   <div class="cw"><a class="cza" href="https://surromind.ai/contents/insight/19" target="_blank" rel="noopener"><img src="img/t0.jpg" alt="클린룸의 검사 현미경과 방진복을 입은 작업자" loading="lazy"><span class="czg" aria-hidden="true">↗</span><p class="czk">SURRO Inspection</p><h3>반도체 패키징 초정밀 부품 검사</h3><dl><div><dt>98.5%</dt><dd>판정 정확도</dd></div><div><dt>310%</dt><dd>육안 검사 대비 처리량 향상</dd></div></dl></a></div>
+   <div class="cw"><a class="cza" href="https://surromind.ai/contents/insight/21" target="_blank" rel="noopener"><img src="img/t9.jpg" alt="연료 분사 장치가 보이는 자동차 엔진" loading="lazy"><span class="czg" aria-hidden="true">↗</span><p class="czk">SURRO MCM</p><h3>자동차 엔진 소음 진단</h3><dl><div><dt>96%</dt><dd>진단 정확도</dd></div><div><dt>28%p</dt><dd>기존 대비 정확도 향상</dd></div></dl></a></div>
+   <div class="cw"><a class="cza" href="https://surromind.ai/contents/insight/52" target="_blank" rel="noopener"><img src="img/t2.jpg" alt="클린룸에 놓인 스테인리스 교반 탱크 두 기" loading="lazy"><span class="czg" aria-hidden="true">↗</span><p class="czk">SURRO Optima</p><h3>화장품 배합 공정 품질 예측</h3><dl><div><dt>60%</dt><dd>월 재작업 건수 감소</dd></div><div><dt>40%</dt><dd>월 생산량 증가</dd></div></dl></a></div>
   </div>
  </div>
 </section>
