@@ -769,6 +769,14 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
 /* top bar: links and button sized to the logo */
 .links a{font-size:15px}
 #site .pillb{min-height:42px;padding:0 18px;font-size:14px;gap:10px;border-radius:10px}
+/* news labels: outlined pills, no fill */
+.nc,.nc.k2,.nc.k3{height:24px;padding:0 10px;border-radius:999px;background:none;border:1px solid currentColor;font-size:13px;font-weight:600;letter-spacing:0}
+.nc::before{display:none}
+.nc{color:#c44000}.nc.k2{color:#2f5fa8}.nc.k3{color:#555b62}
+.nf .nc,.nf .nc.k2,.nf .nc.k3{background:none}
+.nf .nc{color:#ff9a66}.nf .nc.k2{color:#a9c8ff}.nf .nc.k3{color:rgba(255,255,255,.8)}
+.ob{justify-content:center}
+.nf .nc{font-size:13px!important}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -776,7 +784,7 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
 <div id="site">
  <a class="logo" href="#top"><img src="img/logo.svg" alt="SURROMIND"></a>
  <nav class="links" aria-label="주요 메뉴"><a href="#products">Products</a><a href="#cases">Cases</a><a href="#partners">Partners</a><a href="#news">News</a></nav>
- <div class="navr"><button class="pillb" type="button" data-contact>문의하기<span aria-hidden="true">→</span></button></div>
+ <div class="navr"><button class="pillb" type="button" data-contact>문의하기</button></div>
 </div>
 
 <section class="hero" id="top">
@@ -787,9 +795,9 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
  <div class="dots" id="hDots" role="group" aria-label="히어로 배너 선택"><button type="button" class="dt on" aria-label="첫 번째 배너"><b>01</b><i></i></button><button type="button" class="dt" aria-label="두 번째 배너"><b>02</b><i></i></button><span class="dtt" aria-hidden="true">/ 02</span><button type="button" class="hpp" id="hPP" aria-label="자동 넘김 멈춤"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="i1" d="M3 2h2v8H3zM7 2h2v8H7z"/><path class="i2" d="M3.5 1.8v8.4L10 6z"/></svg></button></div>
  <div class="sls">
   <div class="sl on"><h1>Industrial World Model</h1><p>공장과 선박, 탱크와 터미널이 어떻게 움직이는지 이해하고, 예측하고, 시뮬레이션하는 산업 AI를 만듭니다.</p></div>
-  <div class="sl hs4"><p class="hk">2027 스마트공장 구축지원사업</p><h1><em>실패없는 AI공장 구축,</em> 써로마인드와 시작하세요</h1><ul class="hc"><li>제조AI 우수 솔루션 선정</li><li>AI팩토리 전문기업</li></ul><a class="ob" href="https://surromind.ai/business/gov-support" target="_blank" rel="noopener">지원사업 알아보기<span aria-hidden="true">↗</span></a></div>
+  <div class="sl hs4"><p class="hk">2027 스마트공장 구축지원사업</p><h1><em>실패없는 AI공장 구축,</em> 써로마인드와 시작하세요</h1><ul class="hc"><li>제조AI 우수 솔루션 선정</li><li>AI팩토리 전문기업</li></ul><a class="ob" href="https://surromind.ai/business/gov-support" target="_blank" rel="noopener">지원사업 알아보기</a></div>
  </div>
- <button class="ob" type="button" data-contact>도입 문의<span>→</span></button>
+ <button class="ob" type="button" data-contact>도입 문의</button>
 </header>
 <section id="focus" aria-live="polite">
  <div class="num" id="fNum"></div>
@@ -828,7 +836,7 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
 <section class="prod" id="products">
  <div class="pgeo" aria-hidden="true"><svg id="pGeo" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"></svg></div>
  <div class="pin"><div class="w">
-  <div class="ah"><div><p class="pk">제품</p><h2 class="sx">현장의 판단을 돕는 다섯 가지 AI</h2></div><div class="pact"><button class="ob" type="button" data-contact>도입 문의<span>→</span></button><a class="wb" id="pGo" href="https://surromind.ai/solutions/surro-inspection" target="_blank" rel="noopener">해당 제품 보러가기 ↗</a></div></div>
+  <div class="ah"><div><p class="pk">제품</p><h2 class="sx">현장의 판단을 돕는 다섯 가지 AI</h2></div><div class="pact"><button class="ob" type="button" data-contact>도입 문의</button><a class="wb" id="pGo" href="https://surromind.ai/solutions/surro-inspection" target="_blank" rel="noopener">해당 제품 보러가기</a></div></div>
   <div class="ag">
    <ol class="al" id="aL"></ol>
    <div class="as"><div class="shot"><div class="pstage" id="pstage" role="button" tabindex="0" aria-label="제품 영상 보기"><canvas id="pvC" width="16" height="9"></canvas><img id="pvI" src="img/pv0.jpg" alt="" decoding="async"><span class="pvy" aria-hidden="true"></span><span class="pvz" aria-hidden="true">크게 보기<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2H14v4.5M14 2 9 7M6.5 14H2V9.5M2 14l5-5"/></svg></span></div>
@@ -841,7 +849,7 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
 <section class="s4" id="cases">
  <span class="c4o" style="left:6%;top:38%;width:340px;height:340px;background:rgba(254,80,0,.34)"></span><span class="c4o" style="left:44%;top:56%;width:300px;height:300px;background:rgba(255,170,90,.42)"></span><span class="c4o" style="right:4%;top:30%;width:320px;height:320px;background:rgba(110,150,210,.3)"></span>
  <div class="w">
-  <div class="sh"><div><p class="pk">도입 사례</p><h2 class="sx">현장에서 검증한 결과</h2><p class="lead2">고객사 현장에 적용해 확인한 지표입니다.</p></div><a class="wb" href="https://surromind.ai/contents/insight" target="_blank" rel="noopener">사례 전체 보기 ↗</a></div>
+  <div class="sh"><div><p class="pk">도입 사례</p><h2 class="sx">현장에서 검증한 결과</h2><p class="lead2">고객사 현장에 적용해 확인한 지표입니다.</p></div><a class="wb" href="https://surromind.ai/contents/insight" target="_blank" rel="noopener">사례 전체 보기</a></div>
   <div class="cs">
    <div class="cw"><a class="cza" href="https://surromind.ai/contents/insight/19" target="_blank" rel="noopener"><img src="img/t0.jpg" alt="클린룸의 검사 현미경과 방진복을 입은 작업자" loading="lazy"><span class="czg" aria-hidden="true">↗</span><p class="czk">SURRO Inspection</p><h3>반도체 패키징 초정밀 부품 검사</h3><dl><div><dt>98.5%</dt><dd>판정 정확도</dd></div><div><dt>310%</dt><dd>육안 검사 대비 처리량 향상</dd></div></dl></a></div>
    <div class="cw"><a class="cza" href="https://surromind.ai/contents/insight/21" target="_blank" rel="noopener"><img src="img/t9.jpg" alt="연료 분사 장치가 보이는 자동차 엔진" loading="lazy"><span class="czg" aria-hidden="true">↗</span><p class="czk">SURRO MCM</p><h3>자동차 엔진 소음 진단</h3><dl><div><dt>96%</dt><dd>진단 정확도</dd></div><div><dt>28%p</dt><dd>기존 대비 정확도 향상</dd></div></dl></a></div>
@@ -854,9 +862,9 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
 <section class="s6" id="news">
  <span class="c4o" style="left:-4%;top:46%;width:340px;height:340px;background:rgba(254,80,0,.26)"></span><span class="c4o" style="left:38%;top:20%;width:280px;height:280px;background:rgba(255,170,90,.34)"></span><span class="c4o" style="right:2%;top:52%;width:320px;height:320px;background:rgba(110,150,210,.26)"></span>
  <div class="w">
-  <div class="sh"><div><p class="pk">뉴스룸</p><h2 class="sx">써로마인드 소식</h2><p class="lead2">보도자료와 인사이트, 공지사항을 전합니다.</p></div><a class="wb" id="nAll" href="https://surromind.ai/newsroom/press-release" target="_blank" rel="noopener">전체 보기 ↗</a></div>
+  <div class="sh"><div><p class="pk">뉴스룸</p><h2 class="sx">써로마인드 소식</h2><p class="lead2">보도자료와 인사이트, 공지사항을 전합니다.</p></div><a class="wb" id="nAll" href="https://surromind.ai/newsroom/press-release" target="_blank" rel="noopener">전체 보기</a></div>
   <div class="ng" id="nPane">
-   <a class="nf" id="nF" target="_blank" rel="noopener"><svg id="nFg" viewBox="0 0 600 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg><small id="nFc"></small><h3 id="nFt"></h3><p id="nFx"></p><span><time id="nFd"></time><i>자세히 보기 ↗</i></span></a>
+   <a class="nf" id="nF" target="_blank" rel="noopener"><svg id="nFg" viewBox="0 0 600 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg><small id="nFc"></small><h3 id="nFt"></h3><p id="nFx"></p><span><time id="nFd"></time><i>자세히 보기</i></span></a>
    <ul class="nl" id="nL"></ul>
   </div>
  </div>
@@ -876,7 +884,7 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
  </div>
  <form class="fzf" id="nlF" novalidate>
   <label class="fzl" for="nlE">업무용 이메일</label>
-  <div class="fzi"><svg class="fzmail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><input type="email" id="nlE" placeholder="name@company.com" autocomplete="email" required><button type="submit">구독하기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  <div class="fzi"><svg class="fzmail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7.5 8 6 8-6"/></svg><input type="email" id="nlE" placeholder="name@company.com" autocomplete="email" required><button type="submit">구독하기</button></div>
   <label class="fzo"><input type="checkbox" id="nlC" required><span>만 14세 이상이며, <a href="https://surromind.ai/privacy-policy" target="_blank" rel="noopener">개인정보처리방침</a>에 동의합니다.</span></label>
   <p class="fzg" id="nlM" role="status" aria-live="polite"></p>
  </form>
@@ -897,7 +905,7 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
   <label for="cCo">회사<input id="cCo" autocomplete="organization"></label>
   <label for="cMail">이메일<input id="cMail" type="email" autocomplete="email"></label>
   <label for="cMsg">문의 내용<textarea id="cMsg"></textarea></label>
-  <button class="ob" type="submit">문의 남기기<span>→</span></button>
+  <button class="ob" type="submit">문의 남기기</button>
   <p id="fmsg" role="status"></p>
  </form>
 </div></div>
