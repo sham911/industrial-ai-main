@@ -19,7 +19,7 @@ body{margin:0;background:var(--bg2);color:var(--ink);font:16px/1.6 "Inter Tight"
 #stage canvas:active{cursor:grabbing}
 header,#focus{position:absolute;z-index:3;left:clamp(20px,4.5vw,64px);top:clamp(100px,17vh,170px);max-width:430px;transition:opacity .5s,visibility .5s}
 header{pointer-events:none}
-header::before{content:"";position:absolute;z-index:-1;inset:-56px -90px -56px -80px;border-radius:48px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);background:radial-gradient(closest-side,rgba(255,255,255,.86),rgba(255,255,255,.62) 62%,rgba(255,255,255,0));-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent);mask-image:radial-gradient(closest-side,#000 58%,transparent)}
+header::before{content:"";position:absolute;z-index:-1;inset:-56px -90px -56px -80px;border-radius:48px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:radial-gradient(closest-side,rgba(255,255,255,.86),rgba(255,255,255,.62) 62%,rgba(255,255,255,0));-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent);mask-image:radial-gradient(closest-side,#000 58%,transparent)}
 body.focused header{opacity:0;visibility:hidden}
 .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:var(--chip);border:1px solid var(--line);font-size:13px;color:var(--mute);backdrop-filter:blur(8px)}
 .tag i{width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none}
@@ -855,14 +855,14 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ---------------- renderer / scene ---------------- */
 const stage=$('stage');
 let renderer;
-try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});}
+try{renderer=new THREE.WebGLRenderer({antialias:devicePixelRatio<2,alpha:true,powerPreference:'high-performance'});}
 catch(e){$('load').textContent='이 브라우저에서는 WebGL을 사용할 수 없습니다.';throw e;}
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+let PR=Math.min(devicePixelRatio,1.5);renderer.setPixelRatio(PR);
 renderer.setSize(stage.clientWidth,stage.clientHeight);
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.19;
 renderer.shadowMap.enabled=true;
-renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;
 renderer.localClippingEnabled=true;
 stage.appendChild(renderer.domElement);
 const ANISO=Math.min(8,renderer.capabilities.getMaxAnisotropy());
@@ -897,7 +897,7 @@ scene.add(new THREE.HemisphereLight(0xf6f9fb,0x4d5963,0.74));
 {const f1=new THREE.DirectionalLight(0xdce4eb,.72);f1.position.set(-32,15,-26);const f2=new THREE.DirectionalLight(0xffdebe,.24);f2.position.set(10,7,-28);scene.add(f1,f2);}
 const sun=new THREE.DirectionalLight(0xfff7ef,3.3);
 sun.position.copy(sunDir).multiplyScalar(170);
-sun.castShadow=true;sun.shadow.mapSize.set(4096,4096);
+sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-84,right:84,top:84,bottom:-84,near:40,far:360});
 sun.shadow.bias=-0.00025;sun.shadow.normalBias=0.035;sun.shadow.radius=2.5;
 scene.add(sun);
@@ -2200,7 +2200,7 @@ function updateDetail(dt){
  const fd=sstep(150*fk,80*fk,dS0)*sstep(.72,.93,down);
  plan.visible=fd>.01;plan.material.opacity=fd;
  if(fd>.6)planP=Math.min(1,planP+dt/9);else if(fd<.05)planP=0;
- if(plan.visible&&Math.abs(planP-planDrawn)>.001){planTex.draw(planP);planDrawn=planP;}
+ if(plan.visible&&(Math.abs(planP-planDrawn)>.012||(planP===1&&planDrawn!==1))){planTex.draw(planP);planDrawn=planP;}
  const fo=sstep(56,40,camera.position.distanceTo(tankC));setCut(fo);MIX.vis(fo);
  for(const[k,c,on]of SWAP){const g=ST[k].g,d=camera.position.distanceTo(c),v=g.visible?d<on+5:d<on;if(v!==g.visible){g.visible=v;for(const o of REF.hide[k])o.visible=!v;}}
  const fv=sstep(22,7,camera.position.distanceTo(fabC));
@@ -2674,7 +2674,11 @@ anim.push(()=>{if(facSwap<0||performance.now()<facSwap)return;facSwap=-1;
  renderer.domElement.style.opacity=1;});
 /* ---------------- loop ---------------- */
 const clock=new THREE.Clock();let T=0,first=true;
+/* the sun's shadow is redrawn every third frame, and the canvas resolution steps down when frames run slow */
+let fN=0,fAvg=.016,fCnt=0;
 renderer.setAnimationLoop(()=>{const raw=clock.getDelta(),dt=Math.min(raw,.05);if(!heroVis&&!first)return;T+=dt;for(const f of anim)f(T,dt);
+ if(fN++%3===0)renderer.shadowMap.needsUpdate=true;
+ if(raw<2){fAvg+=(raw-fAvg)*.08;if(++fCnt>24&&fAvg>.027&&PR>1){PR=Math.max(1,PR-.25);renderer.setPixelRatio(PR);fCnt=0;fAvg=.02;}}
  if(flight)stepFlight(Math.min(raw,.3));else controls.update();
  if(!focusKey&&!flight&&controls.minDistance<40&&camera.position.distanceTo(controls.target)>60)controls.minDistance=.15;
  updateDetail(dt);stepVideo(dt);renderer.render(scene,camera);placeLabels();
