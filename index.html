@@ -709,6 +709,34 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
 .fzm nav a,.fzm nav button{border:0;border-radius:0;padding:0;min-height:36px;transition:color .2s}
 .fzm nav a:hover,.fzm nav button:hover{background:none;color:#ff8a4c}
 .fzm nav>*+*::before{content:"";display:inline-block;width:1px;height:.85em;margin:0 clamp(12px,1.3vw,20px);background:rgba(255,255,255,.4)}
+
+/* ---- batch 5: section 2 spacing, glass badges, type scale ---- */
+.wsc .st{--wg:clamp(20px,4.4vh,52px);gap:var(--wg)}
+.wpt{gap:var(--wg)}
+.wpt>*{margin-top:0!important;margin-bottom:0!important}
+.wsc h2{gap:0}.wsc h2 .pk{margin:0 0 var(--wg)}
+.wpt .lead2{display:block}
+.wpt .bdg img{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.75);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.7);border-radius:16px}
+.al i{font-size:32px}
+/* type scale: title 600 / item 600 / kicker 700 / lead·body 400 / meta 500 / button 600 */
+.sx,.fzh h2{font-size:clamp(32px,3.1vw,52px);font-weight:600;line-height:1.25;letter-spacing:-.03em}
+.wsc h2{font-size:clamp(32px,3.6vw,58px);font-weight:600;line-height:1.3}
+.nf h3{font-size:clamp(26px,2.2vw,36px);font-weight:600;line-height:1.36}
+.al strong{font-size:clamp(26px,2.2vw,36px);font-weight:600}
+.c4 h3,.nl b{font-size:clamp(20px,1.5vw,25px);font-weight:600;line-height:1.42}
+.pk,.wsc h2 .pk,.fzk,.c4 small{font-size:clamp(15px,1.05vw,19px);font-weight:700}
+.pk,.wsc h2 .pk{letter-spacing:.01em}
+.lead2,.wpt .lead2,header p{font-size:clamp(18px,1.3vw,22px);font-weight:400;line-height:1.6}
+.ax p,.nf p,.af p,.fzm address{font-size:clamp(17px,1.2vw,20px);font-weight:400;line-height:1.7}
+.nl time,.chips li,.c4 .bd span,.fzo,.fzl,.fzb small,.al em{font-size:clamp(15px,1vw,17px);font-weight:500}
+.pvs{font-size:clamp(15px,1vw,17px)!important}
+.nc{font-size:15px;font-weight:700}
+.ob,.wb,.fzm nav a,.fzm nav button{font-size:clamp(16px,1.1vw,18px);font-weight:600}
+.c4 .bd b{font-size:clamp(26px,2.1vw,36px);font-weight:700}
+
+.pvz{display:inline-flex;align-items:center;gap:7px}
+.pvtip{position:fixed;z-index:60;left:0;top:0;margin:0!important;min-height:0!important;max-width:min(340px,80vw);padding:9px 13px;border-radius:10px;background:rgba(12,18,24,.92);color:#fff!important;font:500 15px/1.45 "Noto Sans KR",sans-serif!important;box-shadow:0 12px 30px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .18s;word-break:keep-all}
+.pvtip.on{opacity:1}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -756,8 +784,6 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
   <canvas id="whyFx" aria-hidden="true"></canvas>
   <h2><span id="w0" class="pk">Why 써로마인드</span><span id="w1">AI의 다음 무대는</span><span id="w2">산업 현장입니다.</span></h2>
   <div class="wpt" id="whyPt">
-   <p class="pk">파트너 &amp; 고객사</p>
-   <h3 class="sx">그 현장에서, 국내외 주요 기업과 연구기관이 써로마인드를 신뢰합니다</h3>
    <p class="lead2">제조, 모빌리티, 국방, 학술 연구 등 다양한 산업 분야에서 검증된 AI 파트너십</p>
    <div class="bdg"><img src="img/badge01.png" width="964" height="352" alt="방위사업청 · 방산혁신기업 100"><img src="img/badge02.png" width="976" height="352" alt="M.AX 얼라이언스 · AI 팩토리 · 로봇"></div>
    <div class="mq" id="mq1" role="list" aria-label="파트너와 고객사"></div>
@@ -773,7 +799,7 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
   <div class="ah"><div><p class="pk">제품</p><h2 class="sx">현장의 판단을 돕는 다섯 가지 AI</h2></div><div class="pact"><button class="ob" type="button" data-contact>도입 문의<span>→</span></button><a class="wb" id="pGo" href="https://surromind.ai/solutions/surro-inspection" target="_blank" rel="noopener">해당 제품 보러가기 ↗</a></div></div>
   <div class="ag">
    <ol class="al" id="aL"></ol>
-   <div class="as"><div class="shot"><div class="pstage" id="pstage" role="button" tabindex="0" aria-label="제품 영상 보기"><canvas id="pvC" width="16" height="9"></canvas><img id="pvI" src="img/pv0.jpg" alt="" decoding="async"><span class="pvy" aria-hidden="true"></span><span class="pvz" aria-hidden="true">영상 보기 ▶</span></div>
+   <div class="as"><div class="shot"><div class="pstage" id="pstage" role="button" tabindex="0" aria-label="제품 영상 보기"><canvas id="pvC" width="16" height="9"></canvas><img id="pvI" src="img/pv0.jpg" alt="" decoding="async"><span class="pvy" aria-hidden="true"></span><span class="pvz" aria-hidden="true">크게 보기<svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2H14v4.5M14 2 9 7M6.5 14H2V9.5M2 14l5-5"/></svg></span></div>
     <div class="pvb"><button type="button" id="pvP" aria-label="일시정지"></button><div class="vmg"><i id="pvG"></i></div><span id="pvTm">0:00 / 0:09</span></div></div><div class="af"><p id="pDesc" aria-live="polite">검사 이미지로 양품·재가공·불량을 판정합니다</p><p class="pvs" id="pvS"></p></div></div>
   </div>
  </div>
@@ -2453,6 +2479,9 @@ const sec=$('products'),L=$('aL'),items=[];
    const k=pvT/d;pvI.style.transform=`scale(${(1.03+.09*k).toFixed(4)})`;
    $('pvG').style.width=(k*100).toFixed(1)+'%';$('pvTm').textContent=`${fmt(pvT)} / ${fmt(d)}`;items[cur].querySelector('.pb').style.transform=`scaleX(${k.toFixed(3)})`;}
   requestAnimationFrame(tick);})(performance.now());
+ {const tip=$('pvS'),ps=$('pstage');document.body.append(tip);tip.classList.add('pvtip');
+  ps.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!tip.textContent)return void tip.classList.remove('on');const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+16))+'px';tip.style.top=(e.clientY+20)+'px';tip.classList.add('on');});
+  ps.addEventListener('pointerleave',()=>tip.classList.remove('on'));addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});}
  $('pvP').addEventListener('click',()=>{if(pvT>=vd(cur)){pvT=0;pvPlay=true;}else pvPlay=!pvPlay;$('pvP').classList.toggle('pa',!pvPlay);$('pvP').setAttribute('aria-label',pvPlay?'일시정지':'재생');});
  /* the video opens larger in a popup and carries on from the same moment */
  {const vm=$('vm'),vg=$('vmC').getContext('2d');let vt=0,vp=true,vk=null,vl=0,vr=0,last=null;
