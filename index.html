@@ -717,7 +717,7 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
 .wsc h2{gap:0}.wsc h2 .pk{margin:0 0 var(--wg)}
 .wpt .lead2{display:block}
 .wpt .bdg img{background:linear-gradient(180deg,#fff,rgba(255,255,255,.9));border:1px solid #fff;-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 10px 30px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.7);border-radius:16px}
-.al i{font-size:32px}
+.al i{font-size:48px;line-height:.6;font-weight:300}
 /* type scale: title 600 / item 600 / kicker 700 / lead·body 400 / meta 500 / button 600 */
 .sx,.fzh h2{font-size:clamp(32px,3.1vw,52px);font-weight:600;line-height:1.25;letter-spacing:-.03em}
 .wsc h2{font-size:clamp(32px,3.6vw,58px);font-weight:600;line-height:1.3}
@@ -737,6 +737,13 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
 .pvz{display:inline-flex;align-items:center;gap:7px}
 .pvtip{position:fixed;z-index:60;left:0;top:0;margin:0!important;min-height:0!important;max-width:min(340px,80vw);padding:9px 13px;border-radius:10px;background:rgba(12,18,24,.92);color:#fff!important;font:500 15px/1.45 "Noto Sans KR",sans-serif!important;box-shadow:0 12px 30px rgba(0,0,0,.3);pointer-events:none;opacity:0;transition:opacity .18s;word-break:keep-all}
 .pvtip.on{opacity:1}
+
+/* buttons: 4px more room on every side */
+.ob,.wb{min-height:54px;padding:0 22px}
+.pillb{min-height:50px;padding:0 22px}
+.nf i{padding:14px 20px}
+.fzi button{padding:0 28px}
+@media(max-width:900px){.fzi button{padding:0 20px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -2343,6 +2350,8 @@ function scene(id,build,draw){
   S.wx+=(S.ww-mw())/2;S.fs=fs;S.lh=fs*1.1;S.by=S.wy+(S.wh-(.96*fs+(n-1)*S.lh))/2+fs*.73;S.tw=mw();S.boxes=[];
   lines.forEach((t,i)=>{let at=0;for(const wd of t.split(' ')){const k=t.indexOf(wd,at);at=k+wd.length;S.boxes.push([S.wx+q.measureText(t.slice(0,k)).width,S.wx+q.measureText(t.slice(0,at)).width,S.by+i*S.lh-fs*.76,S.by+i*S.lh+fs*.25]);}});
   build(S);frame(performance.now());}
+ f.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=f.getBoundingClientRect();S.tx=e.clientX-r.left;S.ty=e.clientY-r.top;S.inside=S.ty>S.wy-S.wh*.15&&S.ty<S.wy+S.wh*1.15;});
+ f.addEventListener('pointerleave',()=>{S.inside=false;});
  function frame(now){if(!S.w)return;S.t=reduce?2.6:(now-t0)/1000;S.hov+=((S.inside?1:0)-S.hov)*.08;if(S.mx<-9e3){S.mx=S.tx;S.my=S.ty;}else{S.mx+=(S.tx-S.mx)*.16;S.my+=(S.ty-S.my)*.16;}
   g.setTransform(S.dpr,0,0,S.dpr,0,0);g.clearRect(0,0,S.w,S.h);draw(g,S);}
  const loop=now=>{frame(now);raf=vis&&!reduce?requestAnimationFrame(loop):0;};
@@ -2380,7 +2389,7 @@ function makeGeo(S,seed,L){const w=S.w,h=S.h,dpr=S.dpr,c=document.createElement(
 scene('contact',S=>{const p=S.p=Math.max(2,Math.min(6,S.fs/34)),m=S.mask(p,2);S.cols=[];
  for(let i=0;i<m.nx;i++){const runs=[];let a=-1;for(let j=0;j<=m.ny;j++){const on=m.at(i,j)>.5;if(on&&a<0)a=j;if(!on&&a>=0){runs.push([m.y0+a*2,m.y0+j*2]);a=-1;}}if(runs.length)S.cols.push([i*p,runs]);}
  S.geo=makeGeo(S,77,{rings:[[.84,.36,.4,.085],[.08,.92,.18,.1]],hexes:[[.3,.6,.28,.2,.1],[.95,.86,.11,.6,.13]],waves:.66});
-},(g,S)=>{const {w,h,p}=S,auto=S.wx-S.tw*.08+((S.t/9)%1)*S.tw*1.3,xs=auto,L=S.tw*.3,y0=S.wy-S.wh*.12,y1=S.wy+S.wh*1.12;
+},(g,S)=>{const {w,h,p}=S,auto=S.wx-S.tw*.08+((S.t/9)%1)*S.tw*1.3,xs=auto+(S.mx-auto)*S.hov,L=S.tw*.3,y0=S.wy-S.wh*.12,y1=S.wy+S.wh*1.12;
  /* the shapes of the main page; the stretch the beam has just passed is lit */
  g.drawImage(S.geo,0,0,w,h);g.save();g.beginPath();g.rect(xs-L,y0,L,y1-y0);g.clip();g.globalCompositeOperation='lighter';for(let k=0;k<2;k++){g.globalAlpha=k?.5:1;g.drawImage(S.geo,0,0,w,h);}g.restore();
  /* the letters */
