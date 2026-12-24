@@ -101,38 +101,43 @@ header p{font-size:20px;color:#4a4f54;max-width:40ch;margin:0 0 30px}
 .ob:focus-visible,.pillb:focus-visible,#site a:focus-visible,.tab:focus-visible,.ul button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .logo{display:flex;align-items:center;gap:8px;font:600 22px/1 "Inter Tight",sans-serif;letter-spacing:.04em;color:inherit;text-decoration:none}
 .logo img{display:block;height:18px;width:auto}
-#site{position:fixed;z-index:40;top:0;left:0;right:0;height:68px;display:flex;align-items:center;gap:28px;padding:0 max(2.5vw,16px);color:#111;border-bottom:1px solid transparent;transition:background .3s,color .3s,border-color .3s}
-#site.sc{background:rgba(255,255,255,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:rgba(17,17,17,.08)}
+#site{position:fixed;z-index:40;top:0;left:0;right:0;height:68px;display:flex;align-items:center;gap:28px;padding:0 clamp(20px,4.5vw,64px);color:#111;border-bottom:1px solid transparent;transition:background .3s,color .3s,border-color .3s}
+#site.sc{background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:rgba(17,17,17,.08)}
 #site.dk{color:#f2f2f2}
-#site.dk.sc{background:rgba(17,17,17,.82);border-bottom-color:rgba(255,255,255,.1)}
-/* gnb: four menus, text only; the same list is the bar on a wide screen and the drawer on a narrow one */
-#site{--gp:#fff;--gl:rgba(17,17,17,.1);--gh:#f4f5f6;--gm:#667078;--ga:#c44000}
-#site.dk{--gp:#1b1c1e;--gl:rgba(255,255,255,.14);--gh:rgba(255,255,255,.07);--gm:#a3abb1;--ga:#ff9a66}
-.links{margin-left:auto;height:100%}
+#site.dk.sc{background:rgba(17,17,17,.94);border-bottom-color:rgba(255,255,255,.1)}
+/* gnb: the bar and the open panel are one sheet; a lead item with a line of text on the left, a short list on the right.
+   The same markup is the bar on a wide screen and the drawer on a narrow one */
+#site{--gp:#fff;--gh:#f3f4f6;--gm:#7b838a}
+#site.dk{--gp:#1a1b1d;--gh:rgba(255,255,255,.08);--gm:#9aa1a7}
 .links ul{list-style:none;margin:0;padding:0}
-.links a,.links button{font-family:"Inter Tight","Noto Sans KR",sans-serif;letter-spacing:-.01em;color:inherit;text-decoration:none;text-align:left}
-.gt{position:relative;display:flex;align-items:center;gap:6px;border:0;background:none;padding:0;cursor:pointer;font-size:16px;font-weight:500;line-height:1.3;white-space:nowrap}
-.gt svg{width:10px;height:10px;opacity:.55;transition:transform .2s}
-.gt[aria-expanded=true] svg{transform:rotate(180deg)}
-.gs a{display:flex;align-items:baseline;justify-content:space-between;gap:28px;border-radius:8px;font-size:15px;font-weight:500;line-height:1.4;white-space:nowrap}
-.gs small{font-size:13px;font-weight:400;color:var(--gm)}
+.links a,.links button{font-family:"Inter Tight","Noto Sans KR",sans-serif;color:inherit;text-decoration:none;text-align:left}
+.gt{display:flex;align-items:center;border:0;background:none;padding:0;cursor:pointer;font-size:16px;font-weight:500;line-height:1.3;white-space:nowrap}
+.gnf b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:500;line-height:1.4}
+.gnf svg,.gnl svg{flex:none;width:12px;height:12px;transition:transform .2s}
+.gnf:hover svg{transform:translateX(3px)}
+.gnf span{display:block;margin-top:8px;font-size:14px;font-weight:400;line-height:1.6;color:var(--gm);word-break:keep-all}
+.gnl a{display:flex;align-items:center;gap:6px;border-radius:10px;font-size:15px;font-weight:500;line-height:1.4;white-space:nowrap;transition:background .2s}
+.gnl small{margin-left:auto;font-size:14px;font-weight:400;color:var(--gm)}
+.gnl svg{width:10px;height:10px}
 .gb{display:none}
 #site button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media(min-width:980px){
- .gm{display:flex;gap:clamp(24px,2.8vw,42px);height:100%}
- .gm>li{position:relative;height:100%}
- .gt{height:100%}
- .gt::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .25s}
- .gt.on::after,.gt[aria-expanded=true]::after{transform:scaleX(1)}
- .links .gs{position:absolute;top:100%;left:-21px;min-width:196px;padding:8px;border:1px solid var(--gl);border-radius:12px;background:var(--gp);box-shadow:0 14px 32px -18px rgba(0,0,0,.35);visibility:hidden;opacity:0;transition:opacity .16s,visibility .16s}
- .links .gs.op{visibility:visible;opacity:1}
- .gs a{padding:9px 12px}
- .gs a:hover,.gs a:focus-visible{background:var(--gh)}
+ .links{position:absolute;left:50%;top:0;height:100%;transform:translateX(-50%)}
+ .links .gm{display:flex;height:100%}
+ .gt{height:100%;padding:0 clamp(16px,1.6vw,24px);transition:opacity .2s}
+ .gt>svg{display:none}
+ .gm:hover .gt,#site.ho .gt{opacity:.45}
+ .gm .gt:hover,#site.ho .gt[aria-expanded=true]{opacity:1}
+ #site.ho,#site.ho.sc,#site.ho.sc.dk{background:var(--gp);border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .gs{position:absolute;top:100%;left:50%;width:680px;margin-left:-340px;display:grid;grid-template-columns:220px 1fr;gap:56px;padding:28px 24px 32px 40px;border-radius:0 0 24px 24px;background:var(--gp);box-shadow:0 32px 48px -32px rgba(16,20,24,.28);visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
+ .gs.op{visibility:visible;opacity:1}
+ .gnf{padding-top:9px}
+ .gnl a{padding:10px 16px}
+ .gnl a:hover,.gnl a:focus-visible{background:var(--gh)}
 }
-.navr{display:flex;align-items:center}
+.navr{display:flex;align-items:center;margin-left:auto}
 .pillb{display:inline-flex;align-items:center;gap:10px;min-height:42px;padding:0 18px;border-radius:10px;border:0;background:#111;color:#fff;font:600 20px/1 "Inter Tight","Noto Sans KR",sans-serif;cursor:pointer;transition:background .25s,color .25s}
 .pillb:hover{background:var(--acc)}
-#site.dk .pillb{background:#fff;color:#111}#site.dk .pillb:hover{background:var(--acc);color:#fff}
 #ctl{display:none!important}
 #ctl{bottom:16px!important}
 .why{position:relative}.wsc{position:relative;height:340vh;background:#111}
@@ -631,22 +636,23 @@ tr.sel td{color:#c44000;font-weight:600}
  .dots{margin-bottom:14px}
 }
 @media(max-width:979px){
- .navr{margin-left:auto}
  #site{gap:8px}
- #site.mo{background:var(--gp);border-bottom-color:var(--gl);backdrop-filter:none;-webkit-backdrop-filter:none}
+ #site.mo,#site.mo.sc.dk{background:var(--gp);border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
  .gb{display:grid;place-items:center;order:3;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
  .gb svg{width:22px;height:22px}
  .gb path{transition:transform .2s;transform-origin:12px 12px}
  .mo .gb path:first-child{transform:translateY(4px) rotate(45deg)}.mo .gb path:last-child{transform:translateY(-4px) rotate(-45deg)}
- .links{display:none;position:absolute;top:100%;left:0;right:0;height:calc(100dvh - 68px);margin:0;padding:8px max(2.5vw,16px) 40px;overflow-y:auto;overscroll-behavior:contain;background:var(--gp)}
+ .links{display:none;position:absolute;top:100%;left:0;right:0;height:calc(100dvh - 68px);margin:0;padding:8px clamp(20px,4.5vw,64px) 40px;overflow-y:auto;overscroll-behavior:contain;background:var(--gp)}
  .mo .links{display:block}
- .gm>li{border-bottom:1px solid var(--gl)}
- .gt{width:100%;min-height:64px;justify-content:space-between;font-size:20px;font-weight:600}
- .gt svg{width:14px;height:14px}
- .links .gs{display:none;padding:0 0 14px}
- .links .gs.op{display:block}
- .gs a{min-height:46px;align-items:center;font-size:17px}
- .gs small{font-size:14px}
+ .gt{width:100%;min-height:60px;font-size:24px}
+ .gt>svg{width:16px;height:16px;margin-left:auto;transition:transform .2s}
+ .gt[aria-expanded=true]>svg{transform:rotate(180deg)}
+ .gs{display:none;padding:2px 0 20px}
+ .gs.op{display:block}
+ .gnf{display:block;padding:10px 0 14px}
+ .gnf b{font-size:17px}.gnf span{margin-top:4px;font-size:15px}
+ .gnl a{min-height:48px;font-size:17px}
+ .gnl small{font-size:15px}
 
  header{top:96px!important;transform:none;max-width:none!important}
  header h1{font-size:clamp(42px,calc(10vw + 6px),62px)}
@@ -802,7 +808,8 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
 .cza:hover::after{opacity:1}
 @media(prefers-reduced-motion:reduce) and (max-width:0px){.cza{transform:none}}
 /* top bar: links and button sized to the logo */
-#site .pillb{min-height:42px;padding:0 18px;font-size:14px;gap:10px;border-radius:10px}
+#site .pillb{min-height:40px;padding:0 20px;border:1px solid currentColor;border-radius:999px;background:none;color:inherit;font-size:15px;font-weight:500}
+#site .pillb:hover{background:#111;border-color:#111;color:#fff}#site.dk .pillb:hover{background:#fff;border-color:#fff;color:#111}
 /* news labels: outlined pills, no fill */
 .nc,.nc.k2,.nc.k3{height:24px;padding:0 10px;border-radius:999px;background:none;border:1px solid currentColor;font-size:13px;font-weight:600;letter-spacing:0}
 .nc::before{display:none}
@@ -819,13 +826,16 @@ header .sl.hs4 h1{font:600 clamp(36px,calc(3.15vw + 6px),54px)/1.28 "Noto Sans K
  <a class="logo" href="#top"><img src="img/logo.svg" alt="SURROMIND"></a>
  <button class="gb" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="gnb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18"/><path d="M3 16h18"/></svg></button>
  <nav class="links" id="gnb" aria-label="주요 메뉴"><ul class="gm">
-  <li><button class="gt" type="button" aria-expanded="false" aria-controls="gs1" data-sec="#products">AI 솔루션<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 3.5 3.5 3.5 3.5-3.5"/></svg></button>
-   <ul class="gs" id="gs1"><li><a href="#products" data-prod="0">외관 불량 판정<small>SURRO Inspection</small></a></li><li><a href="#products" data-prod="1">설비 이상 진단<small>SURRO MCM</small></a></li><li><a href="#products" data-prod="2">P&amp;ID 도면 검토<small>SURRO DrawAX</small></a></li><li><a href="#products" data-prod="3">공정 품질 예측<small>SURRO Optima</small></a></li><li><a href="#products" data-prod="4">사내 문서 검색<small>SURRO Q&amp;A</small></a></li></ul></li>
-  <li><a class="gt" href="#cases" data-sec="#cases">도입 사례</a></li>
-  <li><button class="gt" type="button" aria-expanded="false" aria-controls="gs2">자료실<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 3.5 3.5 3.5 3.5-3.5"/></svg></button>
-   <ul class="gs" id="gs2"><li><a href="https://surromind.ai/contents/resources" target="_blank" rel="noopener">제품 소개서<small aria-label="새 탭">↗</small></a></li><li><a href="https://surromind.ai/contents/insight" target="_blank" rel="noopener">기술 인사이트<small aria-label="새 탭">↗</small></a></li><li><a href="https://surromind.ai/business/gov-support" target="_blank" rel="noopener">스마트공장 지원사업<small aria-label="새 탭">↗</small></a></li></ul></li>
-  <li><button class="gt" type="button" aria-expanded="false" aria-controls="gs3" data-sec="#why #news">회사소개<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.5 3.5 3.5 3.5 3.5-3.5"/></svg></button>
-   <ul class="gs" id="gs3"><li><a href="#why">써로마인드 소개</a></li><li><a href="#partners">파트너와 고객사</a></li><li><a href="#news">뉴스룸</a></li><li><a href="https://surromind.ai/about/contact-location" target="_blank" rel="noopener">오시는 길<small aria-label="새 탭">↗</small></a></li></ul></li>
+  <li><button class="gt" type="button" aria-expanded="false" aria-controls="gs1">Solutions<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+   <div class="gs" id="gs1"><a class="gnf" href="#products"><b>전체 솔루션<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></b><span>현장의 판단을 돕는 다섯 가지 AI</span></a>
+    <ul class="gnl"><li><a href="#products" data-prod="0">SURRO Inspection<small>외관 불량 판정</small></a></li><li><a href="#products" data-prod="1">SURRO MCM<small>설비 이상 진단</small></a></li><li><a href="#products" data-prod="2">SURRO DrawAX<small>P&amp;ID 도면 검토</small></a></li><li><a href="#products" data-prod="3">SURRO Optima<small>공정 품질 예측</small></a></li><li><a href="#products" data-prod="4">SURRO Q&amp;A<small>사내 문서 검색</small></a></li></ul></div></li>
+  <li><a class="gt" href="#cases">Use Cases</a></li>
+  <li><button class="gt" type="button" aria-expanded="false" aria-controls="gs2">Resources<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+   <div class="gs" id="gs2"><a class="gnf" href="https://surromind.ai/contents/resources" target="_blank" rel="noopener"><b>제품 소개서<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="새 탭"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></b><span>기능과 활용 방식을 정리한 자료</span></a>
+    <ul class="gnl"><li><a href="https://surromind.ai/contents/insight" target="_blank" rel="noopener">기술 인사이트<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="새 탭"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></a></li><li><a href="https://surromind.ai/business/gov-support" target="_blank" rel="noopener">스마트공장 지원사업<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="새 탭"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></a></li></ul></div></li>
+  <li><button class="gt" type="button" aria-expanded="false" aria-controls="gs3">Company<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg></button>
+   <div class="gs" id="gs3"><a class="gnf" href="#why"><b>써로마인드 소개<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h10M7 2l4 4-4 4"/></svg></b><span>AI의 다음 무대는 산업 현장입니다</span></a>
+    <ul class="gnl"><li><a href="#partners">파트너와 고객사</a></li><li><a href="#news">뉴스룸</a></li><li><a href="https://surromind.ai/about/contact-location" target="_blank" rel="noopener">오시는 길<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="새 탭"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></a></li></ul></div></li>
  </ul></nav>
  <div class="navr"><button class="pillb" type="button" data-contact>도입 문의</button></div>
 </div>
@@ -2362,11 +2372,10 @@ const visible=new Set();
 const vObs=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?visible.add(e.target):visible.delete(e.target)),{rootMargin:'100px'});
 const heroObs=new IntersectionObserver(([e])=>{heroVis=e.isIntersecting;},{threshold:0});heroObs.observe($('top'));
 /* nav + pager follow light / dark bands */
-const siteNav=$('site'),darks=[...document.querySelectorAll('[data-dark]')],pLinks=[...siteNav.querySelectorAll('[data-sec]')];
-const secs=pLinks.flatMap(a=>a.dataset.sec.split(' ').map(q=>[document.querySelector(q),a]));
+const siteNav=$('site'),darks=[...document.querySelectorAll('[data-dark]')];
 /* gnb: hover or click opens a menu, one at a time; Esc, a choice or a click elsewhere closes it */
 {const gBtn=siteNav.querySelector('.gb'),gts=[...siteNav.querySelectorAll('button.gt')],wide=matchMedia('(min-width:980px)'),box=b=>$(b.getAttribute('aria-controls'));let byHover=null,gT=0;
- const show=b=>{clearTimeout(gT);gts.forEach(x=>{const o=x===b;x.setAttribute('aria-expanded',String(o));box(x).classList.toggle('op',o);});if(!b)byHover=null;};
+ const show=b=>{clearTimeout(gT);gts.forEach(x=>{const o=x===b;x.setAttribute('aria-expanded',String(o));box(x).classList.toggle('op',o);});siteNav.classList.toggle('ho',!!b);if(!b)byHover=null;};
  const drawer=o=>{siteNav.classList.toggle('mo',o);gBtn.setAttribute('aria-expanded',String(o));gBtn.setAttribute('aria-label',o?'메뉴 닫기':'메뉴 열기');document.documentElement.style.overflow=o?'hidden':'';if(!o)show(null);};
  gBtn.onclick=()=>drawer(!siteNav.classList.contains('mo'));
  gts.forEach(b=>{const li=b.parentElement;
@@ -2382,7 +2391,6 @@ const secs=pLinks.flatMap(a=>a.dataset.sec.split(' ').map(q=>[document.querySele
 function onScroll(){const y=scrollY,h=VH();
  const at=py=>darks.some(s=>{const r=s.getBoundingClientRect();return r.top<=py&&r.bottom>py;});
  siteNav.classList.toggle('dk',at(34));siteNav.classList.toggle('sc',y>8);
- let on=null,best=-1e9;secs.forEach(([s,a])=>{const t=s.getBoundingClientRect().top;if(t<=h*.5&&t>best){best=t;on=a;}});pLinks.forEach(a=>a.classList.toggle('on',a===on));
  /* why: halftone → colour */
  const w=$('whySc').getBoundingClientRect(),raw=(h-w.top)/(h*2.6);whyP=clamp01(raw);whyQ=0;{const k=sstep(.46,.62,whyP),e=$('whyPt');e.style.opacity=String(k);e.style.visibility=k>.01?'visible':'hidden';}$('whyBw').style.opacity=String(1-sstep(.08,.3,whyP));
 }
